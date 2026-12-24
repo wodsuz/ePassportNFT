@@ -45,12 +45,6 @@
     width: 90%;
     flex-direction: column;
   }
-
-  & > *::last-child {
-    & > *::first-child {
-      margin-top: 0;
-    }
-  }
 }
 
 .Box {

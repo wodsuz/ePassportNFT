@@ -10,3 +10,4 @@ export { Team } from "./Team";
 export { Faq } from "./Faq";
 export { Contact } from "./Contact";
 export { ScrollToTop } from "./ScrollToTop";
+export { Privacy } from "./Privacy";

@@ -81,6 +81,7 @@ const Footer = () => {
             &copy; ongundemirag
           </Link>
         </span>
+        <Link href="/privacy">Privacy</Link>
       </div>
     </div>
   );
