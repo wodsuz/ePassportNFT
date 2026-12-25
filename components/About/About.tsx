@@ -4,6 +4,7 @@ import styles from "./About.module.scss";
 
 import { Carousel } from "../Carousel";
 import { DefaultButton } from "../Buttons";
+import { trackJoinDiscord } from "../../lib/analytics";
 
 const About = () => {
   return (
@@ -35,6 +36,7 @@ const About = () => {
             <DefaultButton
               text="JOIN OUR DISCORD"
               link="https://discord.gg/PzhhBBzF"
+              onClick={trackJoinDiscord}
             />
           </div>
         </div>

@@ -5,6 +5,7 @@ import styles from "./Footer.module.scss";
 import { Logo } from "../Logo";
 import { Banner } from "../Banner";
 import { Opensea, Twitter, Discord } from "../Icons";
+import { trackJoinDiscord } from "../../lib/analytics";
 const Footer = () => {
   const scrollTo = (id: string) => {
     let element = document.getElementById(id);
@@ -39,6 +40,7 @@ const Footer = () => {
               href="https://discord.com/invite/PzhhBBzF"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={trackJoinDiscord}
             >
               <Discord />
             </Link>

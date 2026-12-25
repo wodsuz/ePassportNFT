@@ -7,6 +7,7 @@ import styles from "./Navigation.module.scss";
 import { Logo } from "../Logo";
 import { DefaultButton, ThemeButton } from "../Buttons";
 import { Opensea, Twitter, Discord, LinkedIn } from "../Icons";
+import { trackJoinDiscord } from "../../lib/analytics";
 
 const Navigation = () => {
   const [click, setClick] = useState(false);
@@ -101,6 +102,7 @@ const Navigation = () => {
               href="https://discord.com/invite/PzhhBBzF"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={trackJoinDiscord}
             >
               <Discord />
             </Link>
