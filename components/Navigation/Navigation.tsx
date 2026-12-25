@@ -39,9 +39,6 @@ const Navigation = () => {
   useEffect(() => {
     setMounted(true);
   }, []);
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <section className={styles.section} id="navigation">
@@ -83,7 +80,7 @@ const Navigation = () => {
             Whitepaper
           </li>
           <li>
-            <ThemeButton resolvedTheme={resolvedTheme} setTheme={setTheme} />
+            <ThemeButton resolvedTheme={mounted ? resolvedTheme : undefined} setTheme={setTheme} />
           </li>
           <li className={styles.iconList}>
             <Link

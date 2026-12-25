@@ -1,0 +1,7 @@
+{
+  "name": "epassport-nft",
+  "account_id": "519a8f453d1959abb4a188e04a55eb8e",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": true,
+  "assets": { "directory": "out", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+}

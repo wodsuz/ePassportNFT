@@ -10,6 +10,7 @@ const CoverVideo = () => {
         alt="Homepage ePassport gif"
         height={1000}
         width={1000}
+        priority
       />
     </div>
   );

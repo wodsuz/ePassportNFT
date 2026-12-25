@@ -13,9 +13,6 @@ const Home = () => {
   useEffect(() => {
     setMounted(true);
   }, []);
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <div className={styles.section} id="home">
@@ -28,7 +25,7 @@ const Home = () => {
         </div>
         <div className={styles.round}>
           <div className={styles.circle}>&#x2193;</div>
-          {resolvedTheme === "dark" ? (
+          {mounted && resolvedTheme === "dark" ? (
             <Image
               src="/assets/Rounded-Text-White.png"
               alt="Homepage bottom left text white"

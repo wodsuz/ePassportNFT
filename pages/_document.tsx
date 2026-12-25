@@ -2,8 +2,9 @@ import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html>
+    <Html lang="en">
       <Head>
+        <meta charSet="utf-8" />
         <script
           defer
           src="https://ai-project-manager.ongun-demirag.workers.dev/t.js"
