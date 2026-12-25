@@ -1,0 +1,12 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem auto;
+
+  a {
+    padding: 0.5rem 0;
+    text-decoration: underline;
+  }
+}

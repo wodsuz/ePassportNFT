@@ -1,0 +1,42 @@
+.box {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  width: calc(100% - 2rem);
+  max-width: 24rem;
+  padding: 1rem;
+  border: 1px solid #202020;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #202020;
+  [data-theme="dark"] & {
+    border: 1px solid #fff;
+    background-color: #202020;
+    color: #fff;
+  }
+  line-height: 1.5;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+
+  button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    background-color: #202020;
+    color: #fff;
+    [data-theme="dark"] & {
+      background-color: #fff;
+      color: #202020;
+    }
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="cover" x1="720" y1="50" x2="470" y2="690" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4a68d9"/><stop offset=".55" stop-color="#8266c4"/><stop offset="1" stop-color="#b368b0"/></linearGradient>
+<radialGradient id="sun" cx="600" cy="186" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f3ead0"/><stop offset=".22" stop-color="#e6c62c"/><stop offset=".6" stop-color="#dcbb12"/><stop offset="1" stop-color="#a8740f"/></radialGradient>
+</defs>
+<g fill="#8aa9ff" stroke="#8f98dc" stroke-width="1.5">
+<path d="M740 76 866 64C890 63 906 78 908 102L942 610C943 634 928 650 904 653L640 672 478 697Z"/>
+<path d="M730 62 816 51C838 49 855 62 859 86L930 594C933 616 918 632 894 637L478 697Z"/>
+<path d="M712 44 762 34C784 31 800 42 805 62L912 566C916 588 904 602 882 607L478 697Z"/>
+</g>
+<path d="M317 119 620 34C695 15 760 48 782 122L868 450C889 530 845 596 770 616L483 696C475 698 471 696 469 689Z" fill="url(#cover)" stroke="#c44df0" stroke-width="2"/>
+<g fill="#dcb414">
+<circle cx="535" cy="113" r="10"/><circle cx="624" cy="124" r="10"/><circle cx="679" cy="196" r="10"/><circle cx="667" cy="285" r="10"/><circle cx="596" cy="339" r="10"/><circle cx="507" cy="328" r="10" fill="#c07c10"/><circle cx="452" cy="257" r="10" fill="#c07c10"/><circle cx="463" cy="167" r="10"/>
+</g>
+<circle cx="566" cy="226" r="97" fill="url(#sun)"/>
+<g font-family="'EB Garamond',Garamond,'Times New Roman',serif">
+<text transform="translate(451 457) rotate(-15)" font-size="48" textLength="350" lengthAdjust="spacingAndGlyphs" fill="#fff">Travel is my Therapy</text>
+<text transform="translate(605 591) rotate(-15)" font-size="38" textLength="136" lengthAdjust="spacingAndGlyphs" fill="#8aa3ff">ePassport</text>
+</g>
+</svg>

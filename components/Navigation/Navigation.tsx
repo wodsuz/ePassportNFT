@@ -7,7 +7,11 @@ import styles from "./Navigation.module.scss";
 import { Logo } from "../Logo";
 import { DefaultButton, ThemeButton } from "../Buttons";
 import { Opensea, Twitter, Discord, LinkedIn } from "../Icons";
-import { trackJoinDiscord } from "../../lib/analytics";
+import {
+  trackFirstUse,
+  trackJoinDiscord,
+  trackVisitOpensea,
+} from "../../lib/analytics";
 
 const Navigation = () => {
   const [click, setClick] = useState(false);
@@ -88,6 +92,7 @@ const Navigation = () => {
               href="https://opensea.io/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={trackVisitOpensea}
             >
               <Opensea />
             </Link>
@@ -108,12 +113,20 @@ const Navigation = () => {
             </Link>
           </li>
           <li className={styles.mobile}>
-            <DefaultButton text="Connect Wallet" link="https://google.com" />
+            <DefaultButton
+              text="Connect Wallet"
+              link="https://google.com"
+              onClick={trackFirstUse}
+            />
           </li>
         </ul>
 
         <div className={styles.desktop}>
-          <DefaultButton text="Connect Wallet" link="https://google.com" />
+          <DefaultButton
+            text="Connect Wallet"
+            link="https://google.com"
+            onClick={trackFirstUse}
+          />
         </div>
       </section>
     </section>

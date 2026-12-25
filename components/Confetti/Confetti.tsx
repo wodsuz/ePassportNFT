@@ -1,23 +1,31 @@
-import React, { useState, useEffect } from "react";
+import React, { useRef } from "react";
+import dynamic from "next/dynamic";
 import useWindowSize from "react-use/lib/useWindowSize";
-import Confetti from "react-confetti";
+
+import { useInView } from "../../lib/useInView";
+
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 const ConfettiComponent = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
   const { width, height } = useWindowSize();
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  if (!mounted) return null;
-
   return (
-    <Confetti
-      numberOfPieces={150}
-      gravity={0.01}
-      width={width}
-      height={height / 1.15}
-    />
+    <>
+      <div
+        ref={ref}
+        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+      />
+      {inView && (
+        <Confetti
+          numberOfPieces={150}
+          gravity={0.01}
+          width={width}
+          height={height / 1.15}
+        />
+      )}
+    </>
   );
 };
 

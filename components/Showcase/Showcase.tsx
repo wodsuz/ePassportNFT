@@ -25,7 +25,14 @@ const NftItem = ({
       onMouseOver={(e) => pause(e)}
       onMouseOut={(e) => play(e)}
     >
-      <img src={img} alt="ePassport showcase image" />
+      <img
+        src={img}
+        alt="ePassport showcase image"
+        width={1045}
+        height={1018}
+        loading="lazy"
+        decoding="async"
+      />
       <div className={styles.Details}>
         <div>
           <span>ePassport</span> <br />

@@ -1,15 +1,13 @@
 import React, { useRef, useEffect } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
 import { Vector } from "../Icons";
 import styles from "./DrawSvg.module.scss";
+import { loadGsap } from "../../lib/loadGsap";
 
 const DrawSvg = () => {
   const ref = useRef(null);
   const ballRef = useRef<HTMLInputElement>(null);
 
-  gsap.registerPlugin(ScrollTrigger);
   useEffect(() => {
     let element = ref.current;
     let svg: any = document.getElementsByClassName("svg-path")[0];
@@ -18,26 +16,32 @@ const DrawSvg = () => {
     svg.style.strokeDasharray = length;
     svg.style.strokeDashoffset = length;
 
-    let t1 = gsap.timeline({
-      scrollTrigger: {
-        trigger: element,
-        start: "top center",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          const draw = length * self.progress;
-          svg.style.strokeDashoffset = length - draw;
+    let left = false;
+    let t1: gsap.core.Timeline | undefined;
+    loadGsap().then((gsap) => {
+      if (left) return;
+      t1 = gsap.timeline({
+        scrollTrigger: {
+          trigger: element,
+          start: "top center",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            const draw = length * self.progress;
+            svg.style.strokeDashoffset = length - draw;
+          },
+          onToggle: (self) => {
+            if (self.isActive) {
+              ballRef.current!.style.display = "none";
+            } else {
+              ballRef.current!.style.display = "inline-block";
+            }
+          },
         },
-        onToggle: (self) => {
-          if (self.isActive) {
-            ballRef.current!.style.display = "none";
-          } else {
-            ballRef.current!.style.display = "inline-block";
-          }
-        },
-      },
+      });
     });
 
     return () => {
+      left = true;
       if (t1) t1.kill();
     };
   }, []);

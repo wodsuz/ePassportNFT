@@ -1,28 +1,32 @@
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
 
 import styles from "./Faq.module.scss";
 import { Accordion } from "../Accordion";
+import { loadGsap } from "../../lib/loadGsap";
 
 const Faq = () => {
   const ref = useRef(null);
-  gsap.registerPlugin(ScrollTrigger);
   useEffect(() => {
     let element = ref.current;
+    let left = false;
+    let t1: gsap.core.Timeline | undefined;
 
-    let t1 = gsap.timeline({
-      scrollTrigger: {
-        trigger: element,
-        start: "top top",
-        end: "bottom top",
-        pin: true,
-        pinSpacing: false,
-        scrub: true,
-      },
+    loadGsap().then((gsap) => {
+      if (left) return;
+      t1 = gsap.timeline({
+        scrollTrigger: {
+          trigger: element,
+          start: "top top",
+          end: "bottom top",
+          pin: true,
+          pinSpacing: false,
+          scrub: true,
+        },
+      });
     });
 
     return () => {
+      left = true;
       if (t1) t1.kill();
     };
   }, []);

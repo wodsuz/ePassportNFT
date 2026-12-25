@@ -11,3 +11,6 @@ export { Faq } from "./Faq";
 export { Contact } from "./Contact";
 export { ScrollToTop } from "./ScrollToTop";
 export { Privacy } from "./Privacy";
+export { Page } from "./Page";
+export { Share } from "./Share";
+export { StructuredData } from "./StructuredData";

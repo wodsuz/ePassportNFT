@@ -1,9 +1,8 @@
 import React, { useRef, useEffect } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import styles from "./Roadmap.module.scss";
 
 import { DrawSvg } from "../DrawSvg";
+import { loadGsap } from "../../lib/loadGsap";
 
 const RoadMapItem = ({
   title,
@@ -29,7 +28,6 @@ const RoadMapItem = ({
 const Roadmap = () => {
   const revealRefs = useRef(new Array());
   revealRefs.current = [];
-  gsap.registerPlugin(ScrollTrigger);
 
   const addToRefts = (el: HTMLLIElement[]) => {
     if (el && !revealRefs.current.includes(el)) {
@@ -38,27 +36,33 @@ const Roadmap = () => {
   };
 
   useEffect(() => {
-    let t1 = gsap.timeline();
-    revealRefs.current.forEach((el: HTMLLIElement, index) => {
-      t1.fromTo(
-        el.childNodes[0],
-        {
-          y: "0",
-        },
-        {
-          y: "-40%",
-          scrollTrigger: {
-            id: `section-${index + 1}`,
-            trigger: el,
-            start: "top center+-=200px",
-            end: "bottom center",
-            scrub: true,
+    let left = false;
+    loadGsap().then((gsap) => {
+      if (left) return;
+      let t1 = gsap.timeline();
+      revealRefs.current.forEach((el: HTMLLIElement, index) => {
+        t1.fromTo(
+          el.childNodes[0],
+          {
+            y: "0",
           },
-        }
-      );
+          {
+            y: "-40%",
+            scrollTrigger: {
+              id: `section-${index + 1}`,
+              trigger: el,
+              start: "top center+-=200px",
+              end: "bottom center",
+              scrub: true,
+            },
+          }
+        );
+      });
     });
 
-    return () => {};
+    return () => {
+      left = true;
+    };
   }, []);
 
   return (

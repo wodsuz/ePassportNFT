@@ -1,0 +1,48 @@
+.form {
+  width: 75%;
+  margin: 1rem auto;
+  line-height: 1.5;
+  @media (max-width: 48em) {
+    width: 90%;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+
+  input {
+    width: 300px;
+    max-width: 100%;
+    padding: 11px;
+    font: inherit;
+    border: 1px solid #9b9b9b;
+    border-radius: 5px;
+  }
+
+  button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    background-color: #202020;
+    color: #fff;
+    [data-theme="dark"] & {
+      background-color: #fff;
+      color: #202020;
+    }
+    cursor: pointer;
+  }
+}
+
+.consent {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.875em;
+}

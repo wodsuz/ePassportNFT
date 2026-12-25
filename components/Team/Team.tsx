@@ -15,7 +15,14 @@ const MemberComponent = ({
   return (
     <div className={styles.Item}>
       <div className={styles.ImageContainer}>
-        <img src={img} alt={name} />
+        <img
+          src={img}
+          alt={name}
+          width={1000}
+          height={990}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <h2 className={styles.Name}>{name}</h2>
       <h2 className={styles.Position}>{position}</h2>

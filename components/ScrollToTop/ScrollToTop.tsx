@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import { useWindowScroll } from "react-use";
+import useWindowScroll from "react-use/lib/useWindowScroll";
 
 import styles from "./ScrollToTop.module.scss";
 

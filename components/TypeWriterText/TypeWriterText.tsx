@@ -3,10 +3,10 @@ import Typewriter from "typewriter-effect";
 import styles from "./TypeWriterText.module.scss";
 
 import { DefaultButton } from "../Buttons";
+import { trackFirstUse } from "../../lib/analytics";
 
-import { Akaya_Telivigala, Sora } from "next/font/google";
+import { Akaya_Telivigala } from "next/font/google";
 const akaya = Akaya_Telivigala({ subsets: ["latin"], weight: ["400"] });
-const sora = Sora({ subsets: ["latin"], weight: ["400"] });
 
 const changeCursor = (id: string) => {
   if (id === "first") {
@@ -59,7 +59,7 @@ const TypeWriterText = () => {
       </div>
       <div className={styles.SubTitle}>Get your virtual NFT passport.</div>
       <div className={styles.ButtonContainer}>
-        <DefaultButton text="Explore" link="#about" />
+        <DefaultButton text="Explore" link="#about" onClick={trackFirstUse} />
       </div>
     </>
   );

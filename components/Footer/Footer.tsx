@@ -5,7 +5,10 @@ import styles from "./Footer.module.scss";
 import { Logo } from "../Logo";
 import { Banner } from "../Banner";
 import { Opensea, Twitter, Discord } from "../Icons";
-import { trackJoinDiscord } from "../../lib/analytics";
+import { Newsletter } from "../Newsletter";
+import { PageLinks } from "../PageLinks";
+import { Share } from "../Share";
+import { trackJoinDiscord, trackVisitOpensea } from "../../lib/analytics";
 const Footer = () => {
   const scrollTo = (id: string) => {
     let element = document.getElementById(id);
@@ -26,6 +29,7 @@ const Footer = () => {
               href="https://opensea.io/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={trackVisitOpensea}
             >
               <Opensea />
             </Link>
@@ -45,6 +49,7 @@ const Footer = () => {
               <Discord />
             </Link>
           </div>
+          <Share text="ePassport: your digital passport to the world of unique, mintable NFTs." />
         </div>
         <div className={styles.menuItems}>
           <div className={styles.item} onClick={() => scrollTo("navigation")}>
@@ -67,8 +72,10 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      <Newsletter />
       <div className={styles.bottom}>
-        <span className={styles.copyright}>
+        {/* The page is built once, so its year can differ from the visitor's. */}
+        <span className={styles.copyright} suppressHydrationWarning>
           &copy; {new Date().getFullYear()} ePassport. All rights reserved. This
           project or any portion thereof may not be reproduced or used in any
           manner whatsoever without the express written and agreement permission
@@ -83,8 +90,8 @@ const Footer = () => {
             &copy; ongundemirag
           </Link>
         </span>
-        <Link href="/privacy">Privacy</Link>
       </div>
+      <PageLinks />
     </div>
   );
 };

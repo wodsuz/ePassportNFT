@@ -35,10 +35,97 @@
   }
 }
 
+.Stack {
+  position: relative;
+  z-index: 1;
+  width: 120%;
+  height: 100%;
+  perspective: 1200px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.Cards {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.Card {
+  grid-area: 1 / 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 10%;
+  border-radius: 10px;
+  background-color: #eeedde;
+  backface-visibility: hidden;
+  transform-origin: center bottom;
+  transition: transform 0.3s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+}
+
+.Behind::after {
+  opacity: 1;
+}
+
 .Images {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 110%;
   transform: scale(2);
+}
+
+.Previous,
+.Next {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 27px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  border: none;
+  background: url(../../public/assets/Arrow.svg) right / cover;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
+.Previous {
+  left: 10px;
+  transform: rotate(180deg);
+}
+
+.Next {
+  right: 10px;
+  margin-right: 1rem;
+}
+
+.Count {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  text-align: center;
 }

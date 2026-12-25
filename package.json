@@ -3,7 +3,9 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --test \"tests/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "gsap": "^3.12.5",
@@ -14,7 +16,6 @@
     "react-dom": "18.2.0",
     "react-use": "^17.5.0",
     "sass": "^1.69.7",
-    "swiper": "^9.4.1",
     "typewriter-effect": "^2.21.0"
   },
   "engines": {

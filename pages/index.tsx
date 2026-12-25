@@ -9,7 +9,9 @@ import {
   Faq,
   Contact,
   ScrollToTop,
+  StructuredData,
 } from "../components";
+import { homeData } from "../lib/structuredData";
 
 export default function Homepage() {
   const pageDescription =
@@ -20,7 +22,9 @@ export default function Homepage() {
       <Layout
         title="ePassport NFT | Collect,Travel,Earn! "
         content={pageDescription}
+        path="/"
       >
+        <StructuredData data={homeData} />
         <Navigation />
         <Home />
         <About />

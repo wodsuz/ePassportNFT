@@ -6,6 +6,7 @@ export default function PrivacyPage() {
       <Header
         title="Privacy | ePassport NFT"
         content="How the ePassport NFT site counts visits and remembers your theme."
+        path="/privacy"
       />
       <Privacy />
     </>

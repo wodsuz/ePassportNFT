@@ -1,181 +1,93 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./Carousel.module.scss";
-import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";
 
-// Import Swiper styles
-import "swiper/css";
-import "swiper/css/effect-cards";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import { cardStyle, nextCard, swipeStep } from "../../lib/cards";
+import { useInView } from "../../lib/useInView";
 
-import { EffectCards, Pagination, Navigation, Autoplay } from "swiper";
+const CARD_COUNT = 16;
+const AUTOPLAY_DELAY = 1800;
 
 const Carousel = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const dragStart = useRef<number | null>(null);
+  const [active, setActive] = useState(0);
+  const [furthest, setFurthest] = useState(0);
+
+  const show = (index: number) => {
+    const card = Math.min(Math.max(index, 0), CARD_COUNT - 1);
+    setActive(card);
+    setFurthest((current) => Math.max(current, card));
+  };
+
+  useEffect(() => {
+    if (!inView) return;
+    const timer = setTimeout(
+      () => show(nextCard(active, CARD_COUNT)),
+      AUTOPLAY_DELAY
+    );
+    return () => clearTimeout(timer);
+  }, [active, inView]);
+
   return (
-    <div className={styles.Container}>
-      <Swiper
-        autoplay={{
-          delay: 1500,
-          disableOnInteraction: false,
+    <div className={styles.Container} ref={ref}>
+      <div
+        className={styles.Stack}
+        onPointerDown={(e) => (dragStart.current = e.clientX)}
+        onPointerCancel={() => (dragStart.current = null)}
+        onPointerLeave={() => (dragStart.current = null)}
+        onPointerUp={(e) => {
+          if (dragStart.current === null) return;
+          const step = swipeStep(e.clientX - dragStart.current);
+          dragStart.current = null;
+          if (step !== 0) show(active + step);
         }}
-        pagination={{
-          type: "fraction",
-        }}
-        scrollbar={{
-          draggable: true,
-        }}
-        navigation={true}
-        effect={"cards"}
-        grabCursor={true}
-        modules={[EffectCards, Pagination, Navigation, Autoplay]}
-        className="mySwiper"
       >
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 1.svg"
-            alt="ePassport swipe first item"
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 2.svg"
-            alt="ePassport swipe second item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 3.svg"
-            alt="ePassport swipe third item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 4.svg"
-            alt="ePassport swipe fourth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 5.svg"
-            alt="ePassport swipe fifth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 6.svg"
-            alt="ePassport swipe sixth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 7.svg"
-            alt="ePassport swipe seventh item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 8.svg"
-            alt="ePassport swipe right item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 9.svg"
-            alt="ePassport swipe nineth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 10.svg"
-            alt="ePassport swipe tenth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 11.svg"
-            alt="ePassport swipe eleventh item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 12.svg"
-            alt="ePassport swipe twelfth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 13.svg"
-            alt="ePassport swipe thirteenth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 14.svg"
-            alt="ePassport swipe fourteenth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 15.svg"
-            alt="ePassport swipe fifteenth item"
-          />{" "}
-        </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            className={styles.Images}
-            width={100}
-            height={100}
-            src="/assets/Nfts/Group 16.svg"
-            alt="ePassport swipe sixteenth item"
-          />{" "}
-        </SwiperSlide>
-      </Swiper>
+        <div className={styles.Cards}>
+          {Array.from({ length: CARD_COUNT }, (_, index) => (
+            <div
+              key={index}
+              className={
+                index === active
+                  ? styles.Card
+                  : `${styles.Card} ${styles.Behind}`
+              }
+              style={cardStyle(index, active, CARD_COUNT)}
+              aria-hidden={index !== active}
+            >
+              {/* A picture is only loaded shortly before its card is shown. */}
+              {index <= furthest + 1 && (
+                <Image
+                  className={styles.Images}
+                  width={1045}
+                  height={1020}
+                  src={`/assets/Nfts/Group ${index + 1}.svg`}
+                  alt={`ePassport design ${index + 1} of ${CARD_COUNT}`}
+                  draggable={false}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          className={styles.Previous}
+          aria-label="Previous ePassport"
+          disabled={active === 0}
+          onClick={() => show(active - 1)}
+        />
+        <button
+          type="button"
+          className={styles.Next}
+          aria-label="Next ePassport"
+          disabled={active === CARD_COUNT - 1}
+          onClick={() => show(active + 1)}
+        />
+        <div className={styles.Count}>
+          {active + 1} / {CARD_COUNT}
+        </div>
+      </div>
     </div>
   );
 };

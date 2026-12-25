@@ -1,9 +1,7 @@
 import React from "react";
 import styles from "./Contact.module.scss";
-import { Akaya_Telivigala, Outfit, Sora } from "next/font/google";
+import { Outfit } from "next/font/google";
 // If loading a variable font, you don't need to specify the font weight
-const akaya = Akaya_Telivigala({ subsets: ["latin"], weight: ["400"] });
-const sora = Sora({ subsets: ["latin"], weight: ["400", "700"] });
 const outfit = Outfit({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
