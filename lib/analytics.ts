@@ -1,6 +1,13 @@
 import { reportAdConversion } from "./ads.ts";
 import { readCampaign } from "./campaign.ts";
 import { readTracking, writeTracking } from "./consent.ts";
+import {
+  joinExperiment,
+  readVariant,
+  variants,
+  winner,
+  type Variant,
+} from "./experiment.ts";
 
 declare global {
   interface Window {
@@ -17,7 +24,27 @@ const FIRST_USE_KEY = "first-use";
 export const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
 const trackEvent = (event: string) => {
-  window.plausible?.(event, { props: readCampaign() });
+  const variant = readVariant();
+  const props = variant
+    ? { ...readCampaign(), home_buttons: variant }
+    : readCampaign();
+  window.plausible?.(event, { props });
+};
+
+/**
+ * The version of the home page buttons to show. The first time it is recorded,
+ * so that the Discord joins of both versions can be compared. Without Plausible
+ * nothing can be compared, so there is no test.
+ */
+export const chooseHomeButtons = (): Variant => {
+  if (winner) return winner;
+  if (!plausibleDomain) return variants[0];
+
+  const known = readVariant();
+  if (known) return known;
+  const variant = joinExperiment();
+  if (variant) trackEvent("Home Buttons Shown");
+  return variant ?? variants[0];
 };
 
 /** Records the main conversion: a visitor follows a Discord invite. */

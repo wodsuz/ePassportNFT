@@ -4,9 +4,11 @@ import Link from "next/link";
 import { Opensea, Twitter, Discord } from "../Icons";
 import { trackJoinDiscord, trackVisitOpensea } from "../../lib/analytics";
 import { discordUrl, openseaUrl, twitterUrl } from "../../lib/site";
+import { useText } from "../../lib/useText";
 
 /** The icons have no text, so every link carries its own name. */
 const SocialLinks = () => {
+  const { t } = useText();
   return (
     <>
       <Link
@@ -20,7 +22,7 @@ const SocialLinks = () => {
       </Link>
       <Link
         href={twitterUrl}
-        aria-label="ePassport on X"
+        aria-label={t("ePassport on X")}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -28,7 +30,7 @@ const SocialLinks = () => {
       </Link>
       <Link
         href={discordUrl}
-        aria-label="ePassport on Discord"
+        aria-label={t("ePassport on Discord")}
         target="_blank"
         rel="noopener noreferrer"
         onClick={trackJoinDiscord}

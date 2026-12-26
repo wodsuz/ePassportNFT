@@ -76,11 +76,14 @@
 }
 
 .ButtonContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   width: 80%;
   align-self: flex-start;
   @media (max-width: 48em) {
     align-self: center;
-    text-align: center;
+    justify-content: center;
     button {
       margin: 0 auto;
     }

@@ -9,6 +9,7 @@ import { Newsletter } from "../Newsletter";
 import { PageLinks } from "../PageLinks";
 import { Share } from "../Share";
 import { SocialLinks } from "../SocialLinks";
+import { useText } from "../../lib/useText";
 
 const sections = [
   { name: "Home", id: "navigation" },
@@ -17,9 +18,10 @@ const sections = [
   { name: "Showcase", id: "showcase" },
   { name: "Team", id: "team" },
   { name: "Faq", id: "faq" },
-];
+] as const;
 
 const Footer = () => {
+  const { t } = useText();
   return (
     <footer className={styles.section}>
       <Banner />
@@ -29,12 +31,16 @@ const Footer = () => {
           <div className={styles.iconList}>
             <SocialLinks />
           </div>
-          <Share text="ePassport: your digital passport to the world of unique, mintable NFTs." />
+          <Share
+            text={t(
+              "ePassport: your digital passport to the world of unique, mintable NFTs."
+            )}
+          />
         </div>
-        <nav className={styles.menuItems} aria-label="Sections">
+        <nav className={styles.menuItems} aria-label={t("Sections")}>
           {sections.map(({ name, id }) => (
             <a key={id} className={styles.item} href={`#${id}`}>
-              {name}
+              {t(name)}
             </a>
           ))}
         </nav>
@@ -43,10 +49,10 @@ const Footer = () => {
       <div className={styles.bottom}>
         {/* The page is built once, so its year can differ from the visitor's. */}
         <span className={styles.copyright} suppressHydrationWarning>
-          &copy; {new Date().getFullYear()} ePassport. All rights reserved. This
-          project or any portion thereof may not be reproduced or used in any
-          manner whatsoever without the express written and agreement permission
-          of the owner.
+          &copy; {new Date().getFullYear()}{" "}
+          {t(
+            "ePassport. All rights reserved. This project or any portion thereof may not be reproduced or used in any manner whatsoever without the express written and agreement permission of the owner."
+          )}
         </span>
         <span className={styles.author}>
           <Link

@@ -3,8 +3,12 @@ import { readStorage, writeStorage } from "./storage.ts";
 const CHOICE_KEY = "tracking-choice";
 const CAMPAIGN_KEY = "first-campaign";
 const FIRST_USE_KEY = "first-use";
+const EXPERIMENT_KEY = "home-buttons";
 
-type TrackingKey = typeof CAMPAIGN_KEY | typeof FIRST_USE_KEY;
+type TrackingKey =
+  | typeof CAMPAIGN_KEY
+  | typeof FIRST_USE_KEY
+  | typeof EXPERIMENT_KEY;
 
 export type Choice = "allowed" | "declined";
 
@@ -16,11 +20,17 @@ export const readChoice = (): Choice | null => {
   return choice === "allowed" || choice === "declined" ? choice : null;
 };
 
-/** Forgets what was kept for tracking, also what an older version saved. */
-export const forgetTracking = () => {
-  visit.clear();
+/** Removes what the browser saved for tracking, also from an older version. */
+export const forgetSaved = () => {
   writeStorage(CAMPAIGN_KEY, null);
   writeStorage(FIRST_USE_KEY, null);
+  writeStorage(EXPERIMENT_KEY, null);
+};
+
+/** Forgets everything that was kept for tracking, saved or not. */
+export const forgetTracking = () => {
+  visit.clear();
+  forgetSaved();
 };
 
 /** Remembers the answer. Without one, the visitor is asked again. */
@@ -31,6 +41,12 @@ export const saveChoice = (choice: Choice | null) => {
   } else {
     forgetTracking();
   }
+};
+
+/** Forgets the answer and opens the page again, with the question. */
+export const askAgain = () => {
+  saveChoice(null);
+  window.location.reload();
 };
 
 export const readTracking = (key: TrackingKey): string | null =>

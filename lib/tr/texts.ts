@@ -1,0 +1,213 @@
+/**
+ * Turkish for every short text of the site. The English text is the key, so a
+ * text without a translation does not pass the type check.
+ */
+export const turkish = {
+  // Menus and links
+  Home: "Ana sayfa",
+  About: "Hakkında",
+  Roadmap: "Yol haritası",
+  Showcase: "Vitrin",
+  Team: "Ekip",
+  Faq: "SSS",
+  FAQ: "Sık sorulan sorular",
+  Contact: "İletişim",
+  Whitepaper: "Teknik belge",
+  Help: "Yardım",
+  Resources: "Kaynaklar",
+  "How to": "Nasıl yapılır",
+  Terms: "Koşullar",
+  Privacy: "Gizlilik",
+  Main: "Ana menü",
+  Menu: "Menü",
+  Sections: "Bölümler",
+  "More pages": "Diğer sayfalar",
+  Breadcrumbs: "Sayfa yolu",
+  "Connect Wallet": "Cüzdanı bağla",
+  "Toggle Theme": "Temayı değiştir",
+  "Back to top": "Yukarı dön",
+  "ePassport on X": "X'te ePassport",
+  "ePassport on Discord": "Discord'da ePassport",
+
+  // First screen
+  "ePassport NFT | Collect,Travel,Earn! ": "ePassport NFT | Topla, Gez, Kazan!",
+  "ePassport is a collection of digital passports as NFTs on Ethereum. See the designs, the roadmap, the team and answers to common questions.":
+    "ePassport, Ethereum üzerinde NFT olarak sunulan bir dijital pasaport koleksiyonudur. Tasarımları, yol haritasını, ekibi ve sık sorulan soruları görün.",
+  "Discover your": "Keşfedin:",
+  "Digital Identity.": "Dijital Kimlik.",
+  "Blockchain Passport.": "Blokzincir Pasaportu.",
+  "Collectible Stamps!": "Toplanabilir Damgalar!",
+  "Get your virtual NFT passport.": "Sanal NFT pasaportunuzu alın.",
+  Explore: "Keşfet",
+  "Join our Discord": "Discord'a katıl",
+  "Homepage ePassport gif": "Ana sayfadaki hareketli ePassport",
+  "Homepage bottom left text white": "Dönen beyaz yazı",
+  "Homepage bottom left text dark": "Dönen koyu yazı",
+
+  // About
+  "Welcome To": "Hoş geldiniz:",
+  "Your digital passport to the world of unique, mintable NFTs. Our platform allows you to create and own your digital identity in the form of NFT passports, stored as ERC-721 tokens on the Ethereum blockchain and hosted on IPFS. With ePassport, you're not just minting NFTs, you're crafting your unique digital identity. Step into the future of digital ownership with ePassport.":
+    "Benzersiz, mint edilebilir NFT dünyasına açılan dijital pasaportunuz. Platformumuz, dijital kimliğinizi NFT pasaport biçiminde oluşturmanızı ve sahiplenmenizi sağlar. Pasaportlar Ethereum blokzincirinde ERC-721 token olarak saklanır ve dosyaları IPFS üzerinde barındırılır. ePassport ile yalnızca NFT mint etmez, size özgü bir dijital kimlik oluşturursunuz. ePassport ile dijital sahipliğin geleceğine adım atın.",
+  "Mint your unique NFT passport, own it, trade it, and explore the endless possibilities in the world of digital ownership. Your journey into the future of blockchain technology starts here with ePassport.":
+    "Size özgü NFT pasaportunuzu mint edin, sahiplenin, takas edin ve dijital sahiplik dünyasının sonsuz olanaklarını keşfedin. Blokzincir teknolojisinin geleceğine yolculuğunuz burada, ePassport ile başlıyor.",
+  "JOIN OUR DISCORD": "DISCORD'A KATIL",
+  "ePassport design {number} of {count}": "ePassport tasarımı {number} / {count}",
+  "Previous ePassport": "Önceki ePassport",
+  "Next ePassport": "Sonraki ePassport",
+
+  // Roadmap
+  "The Grand Launch": "Büyük Açılış",
+  "A new era of ePassport collection, sharing and travelling begins.Launching collection, discord and website":
+    "ePassport toplama, paylaşma ve gezme konusunda yeni bir dönem başlıyor. Koleksiyon, Discord ve web sitesi açılıyor",
+  "ePassport Minting Stage": "ePassport Mint Aşaması",
+  "User will have chance to mint their first version ePassports. Passport is required in order to collect stamps and travel around the world.":
+    "Kullanıcılar ilk sürüm ePassport'larını mint etme şansı bulacak. Damga toplamak ve dünyayı gezmek için pasaport gerekir.",
+  "Reward and Partnership": "Ödüller ve Ortaklıklar",
+  "Holders of ePassport will be eligible to get benefits and rewards. We will also be partnering with other projects to provide more benefits to our users.":
+    "ePassport sahipleri avantaj ve ödüllerden yararlanabilecek. Kullanıcılarımıza daha fazla avantaj sunmak için başka projelerle de ortaklık kuracağız.",
+  "Stamp Collection and Traveling": "Damga Toplama ve Gezi",
+  "Users will be able to collect stamps from different countries and share their experiences with others on their ePassport. ":
+    "Kullanıcılar farklı ülkelerden damga toplayabilecek ve deneyimlerini ePassport'larında başkalarıyla paylaşabilecek.",
+  "New round of ePassport Minting Stage": "Yeni ePassport Mint Aşaması",
+  "User will have chance to mint or upgrade their ePassports that will provide different properties and rewards.":
+    "Kullanıcılar, farklı özellikler ve ödüller sunacak ePassport'ları mint etme veya mevcut olanları yükseltme şansı bulacak.",
+
+  // Showcase and team
+  "ePassport showcase image": "Vitrindeki ePassport görseli",
+  Price: "Fiyat",
+  "Eth symbol": "Eth simgesi",
+  "Founder | Web3 Developer": "Kurucu | Web3 Geliştirici",
+  "Co-Founder": "Kurucu Ortak",
+  Manager: "Yönetici",
+  "social media manager": "Sosyal medya yöneticisi",
+  Designer: "Tasarımcı",
+
+  // Contact
+  "Contact Us": "Bize ulaşın",
+  "We'd love to hear from you.": "Sizden haber almak isteriz.",
+  Email: "E-posta",
+  "Your Message": "Mesajınız",
+  Send: "Gönder",
+  "Write to us on": "Bize yazabileceğiniz yerler:",
+  or: "veya",
+
+  // Bottom of the page
+  "Banner ePassport image {number}": "Şeritteki ePassport görseli {number}",
+  "Mint Your Virtual": "Sanal pasaportunuzu mint edin:",
+  "Join Now": "Şimdi katıl",
+  "ePassport: your digital passport to the world of unique, mintable NFTs.":
+    "ePassport: benzersiz, mint edilebilir NFT dünyasına açılan dijital pasaportunuz.",
+  "ePassport. All rights reserved. This project or any portion thereof may not be reproduced or used in any manner whatsoever without the express written and agreement permission of the owner.":
+    "ePassport. Tüm hakları saklıdır. Bu proje veya herhangi bir bölümü, sahibinin açık yazılı izni ve onayı olmadan hiçbir şekilde çoğaltılamaz veya kullanılamaz.",
+  "This site is run by {name}, {address}.": "Bu siteyi işleten: {name}, {address}.",
+  "Write to us": "Bize yazın",
+  Share: "Paylaş",
+  "Share on X": "X'te paylaş",
+  "Link copied": "Bağlantı kopyalandı",
+
+  // Newsletter
+  "Not ready to join yet?": "Katılmaya henüz hazır değil misiniz?",
+  "Leave your email and hear about the next steps on our roadmap, such as the minting stage, without checking back yourself.":
+    "E-postanızı bırakın; mint aşaması gibi yol haritamızdaki sonraki adımları siz takip etmeden öğrenin.",
+  "Get ePassport news by email": "ePassport haberlerini e-postayla alın",
+  "Sign up": "Kaydol",
+  "I agree to receive ePassport news by email. I can":
+    "ePassport haberlerini e-postayla almayı kabul ediyorum. İstediğim zaman",
+  unsubscribe: "abonelikten çıkabilirim",
+  "at any time. See": "– ayrıntılar:",
+
+  // Cookie question
+  "Cookie choice": "Çerez tercihi",
+  "May we use Google Ads cookies and remember which link brought you here and which version of the home page you saw, to see which of our ads and pages work?":
+    "Hangi reklamlarımızın ve sayfalarımızın işe yaradığını görmek için Google Ads çerezlerini kullanabilir, sizi buraya getiren bağlantıyı ve ana sayfanın hangi sürümünü gördüğünüzü hatırlayabilir miyiz?",
+  "May we remember in your browser which link brought you here and which version of the home page you saw, to see which of our posts and pages work?":
+    "Hangi paylaşımlarımızın ve sayfalarımızın işe yaradığını görmek için sizi buraya getiren bağlantıyı ve ana sayfanın hangi sürümünü gördüğünüzü tarayıcınızda hatırlayabilir miyiz?",
+  Decline: "Reddet",
+  Allow: "İzin ver",
+
+  // Help and guides
+  "Help | ePassport NFT": "Yardım | ePassport NFT",
+  "Answers to the first questions about ePassport: minting, costs, wallets, selling and stamps.":
+    "ePassport hakkındaki ilk soruların yanıtları: mint, ücretler, cüzdanlar, satış ve damgalar.",
+  "Is your question not here?": "Sorunuz burada yok mu?",
+  "Resources | ePassport NFT": "Kaynaklar | ePassport NFT",
+  "Short guides about NFT passports: what they are, what they cost and how to keep them safe.":
+    "NFT pasaportları hakkında kısa rehberler: ne oldukları, ne kadar tuttukları ve nasıl güvende tutulacakları.",
+  "New to NFTs, or curious about what a digital passport is? These guides explain the basics in plain words, so you know what you get, what you pay and what to watch out for before you decide anything.":
+    "NFT'lerle yeni mi tanışıyorsunuz ya da dijital pasaportun ne olduğunu mu merak ediyorsunuz? Bu rehberler temel konuları sade bir dille anlatır. Böylece karar vermeden önce ne aldığınızı, ne ödediğinizi ve nelere dikkat etmeniz gerektiğini bilirsiniz.",
+  "Still have a question?": "Hâlâ bir sorunuz mu var?",
+  "How to | ePassport NFT": "Nasıl yapılır | ePassport NFT",
+  "Step by step: give an NFT as a gift, sell one, find one in your wallet, check one before you buy, and collect travel stamps.":
+    "Adım adım: NFT hediye edin, satın, cüzdanınızda bulun, almadan önce kontrol edin ve gezi damgaları toplayın.",
+  "Do you want to do something with an NFT, or with the memories of your trips? Choose what you want to do. Each page gives the steps, the costs and the mistakes to avoid.":
+    "Bir NFT ile ya da gezi anılarınızla bir şey mi yapmak istiyorsunuz? Yapmak istediğinizi seçin. Her sayfada adımları, ücretleri ve kaçınılması gereken hataları bulursunuz.",
+  "New to all of this?": "Bu konularda yeni misiniz?",
+  "More resources": "Diğer kaynaklar",
+  "More how-to pages": "Diğer nasıl yapılır sayfaları",
+  "One of the ePassport designs": "ePassport tasarımlarından biri",
+
+  "Terms of use": "Kullanım koşulları",
+  "Press kit": "Basın kiti",
+  "Passport drawing": "Pasaport çizimi",
+  "Moving passport": "Hareketli pasaport",
+  "Design 1": "Tasarım 1",
+  "Design 2": "Tasarım 2",
+  "Design 3": "Tasarım 3",
+  "Design 4": "Tasarım 4",
+
+  // Stories, video and offer
+  "What people say about ePassport": "ePassport hakkında ne diyorlar?",
+  "see the original": "aslını görün",
+  "See ePassport in under a minute": "Bir dakikadan kısa sürede ePassport",
+  "Curious when minting opens?": "Mint ne zaman açılacak, merak mı ediyorsunuz?",
+  "Ask us on Discord which stage we are at, and talk to the team and other members.":
+    "Hangi aşamada olduğumuzu Discord'da bize sorun, ekiple ve diğer üyelerle konuşun.",
+  "No thanks": "Hayır, teşekkürler",
+  Offer: "Öneri",
+
+  // NFT cost calculator
+  "NFT cost calculator": "NFT maliyet hesaplayıcı",
+  "NFT cost calculator | ePassport NFT": "NFT maliyet hesaplayıcı | ePassport NFT",
+  "Free NFT cost calculator: add the gas fee to the price and see the lowest sale price at which you do not lose ether. No account needed.":
+    "Ücretsiz NFT maliyet hesaplayıcı: gas ücretini fiyata ekleyin ve ether kaybetmediğiniz en düşük satış fiyatını görün. Hesap gerekmez.",
+  "See what an NFT on Ethereum costs you in total, and for how much you have to sell it to get your ether back. The numbers below are only an example, so replace them with your own. Nothing you type is sent or saved.":
+    "Ethereum üzerindeki bir NFT'nin size toplam ne kadara mal olduğunu ve ether'inizi geri almak için kaça satmanız gerektiğini görün. Aşağıdaki sayılar yalnızca örnektir; kendi sayılarınızı yazın. Yazdıklarınız gönderilmez ve kaydedilmez.",
+  "Price of the NFT (ETH)": "NFT'nin fiyatı (ETH)",
+  "The mint price or the price on the marketplace.":
+    "Mint fiyatı veya pazar yerindeki fiyat.",
+  "Gas units": "Gas miktarı",
+  "Your wallet shows this as the gas limit.":
+    "Cüzdanınız bunu gas limiti olarak gösterir.",
+  "Gas price (gwei)": "Gas fiyatı (gwei)",
+  "Changes all the time. Your wallet shows the price of now.":
+    "Sürekli değişir. Cüzdanınız şu anki fiyatı gösterir.",
+  "Marketplace fee when you sell (%)": "Satarken pazar yeri ücreti (%)",
+  "Look it up on the marketplace you use.":
+    "Kullandığınız pazar yerinden bakın.",
+  "Royalty when you sell (%)": "Satarken telif payı (%)",
+  "Set by the collection. Use 0 if there is none.":
+    "Koleksiyon belirler. Yoksa 0 yazın.",
+  "Value of 1 ETH in your currency (optional)":
+    "1 ETH'nin kendi para biriminizdeki değeri (isteğe bağlı)",
+  "Fill this in to see the amounts in your own money.":
+    "Tutarları kendi paranızla görmek için doldurun.",
+  "Network fee": "Ağ ücreti",
+  "You pay in total": "Toplam ödediğiniz",
+  "Fees when you sell at the lowest price":
+    "En düşük fiyattan sattığınızda ücretler",
+  "Lowest sale price without a loss": "Zarar etmeden en düşük satış fiyatı",
+  "Fill in every field with a number of 0 or more. The two fees together must stay below 100%.":
+    "Her alana 0 veya daha büyük bir sayı yazın. İki ücretin toplamı %100'ün altında olmalıdır.",
+  "How it is worked out": "Nasıl hesaplanır?",
+  "The network fee is the gas units times the gas price. One gwei is a billionth of an ether. The total is the price plus that fee. For the lowest sale price, the total is divided by the part of the sale that you keep after the marketplace fee and the royalty.":
+    "Ağ ücreti, gas miktarı ile gas fiyatının çarpımıdır. Bir gwei, ether'in milyarda biridir. Toplam, fiyat ile bu ücretin toplamıdır. En düşük satış fiyatı için toplam, pazar yeri ücreti ve telif payından sonra satıştan size kalan orana bölünür.",
+  "What is not included": "Neler dahil değil?",
+  "The first time you list an NFT, there can be an extra network fee to give the marketplace permission. Taxes and the cost of buying ether are not included either. The value of ether can change between buying and selling, so you can still lose money in your own currency.":
+    "Bir NFT'yi ilk kez listelediğinizde, pazar yerine izin vermek için ek bir ağ ücreti çıkabilir. Vergiler ve ether satın alma masrafı da dahil değildir. Ether'in değeri alış ile satış arasında değişebilir; bu yüzden kendi para biriminizde yine de zarar edebilirsiniz.",
+  "Read more about what an NFT costs":
+    "Bir NFT'nin ne kadar tuttuğu hakkında daha fazlasını okuyun",
+  "Work it out with our NFT cost calculator":
+    "NFT maliyet hesaplayıcımızla hesaplayın",
+} as const;
+
+export type Text = keyof typeof turkish;

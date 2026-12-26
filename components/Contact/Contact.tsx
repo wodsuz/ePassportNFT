@@ -5,12 +5,14 @@ import styles from "./Contact.module.scss";
 import { trackJoinDiscord } from "../../lib/analytics";
 import { contactEmail } from "../../lib/company";
 import { discordUrl, twitterUrl } from "../../lib/site";
+import { useText } from "../../lib/useText";
 
 const Contact = () => {
+  const { t } = useText();
   return (
     <section className={styles.Section} id="contact">
-      <h2 className={styles.Title}>Contact Us</h2>
-      <p className={styles.SubTitle}>We'd love to hear from you.</p>
+      <h2 className={styles.Title}>{t("Contact Us")}</h2>
+      <p className={styles.SubTitle}>{t("We'd love to hear from you.")}</p>
 
       {contactEmail ? (
         // Opens the message in the visitor's own email program.
@@ -24,8 +26,8 @@ const Contact = () => {
             <input
               type="email"
               name="Email"
-              aria-label="Email"
-              placeholder="Email"
+              aria-label={t("Email")}
+              placeholder={t("Email")}
               autoComplete="email"
               required
             />
@@ -33,8 +35,8 @@ const Contact = () => {
           <div className={styles.MainDiv}>
             <textarea
               name="Message"
-              aria-label="Your Message"
-              placeholder="Your Message"
+              aria-label={t("Your Message")}
+              placeholder={t("Your Message")}
               required
               rows={5}
               maxLength={200}
@@ -42,13 +44,13 @@ const Contact = () => {
           </div>
           <div className={styles.MainDiv}>
             <button type="submit" className={styles.SubmitButton}>
-              Send
+              {t("Send")}
             </button>
           </div>
         </form>
       ) : (
         <p className={styles.Text}>
-          Write to us on{" "}
+          {t("Write to us on")}{" "}
           <Link
             href={discordUrl}
             target="_blank"
@@ -57,7 +59,7 @@ const Contact = () => {
           >
             Discord
           </Link>{" "}
-          or{" "}
+          {t("or")}{" "}
           <Link href={twitterUrl} target="_blank" rel="noopener noreferrer">
             X
           </Link>

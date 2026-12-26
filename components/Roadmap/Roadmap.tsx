@@ -4,6 +4,35 @@ import styles from "./Roadmap.module.scss";
 import { DrawSvg } from "../DrawSvg";
 import { loadGsap } from "../../lib/loadGsap";
 import { prefersReducedMotion } from "../../lib/motion";
+import { useText } from "../../lib/useText";
+
+const stages = [
+  {
+    title: "The Grand Launch",
+    subText:
+      "A new era of ePassport collection, sharing and travelling begins.Launching collection, discord and website",
+  },
+  {
+    title: "ePassport Minting Stage",
+    subText:
+      "User will have chance to mint their first version ePassports. Passport is required in order to collect stamps and travel around the world.",
+  },
+  {
+    title: "Reward and Partnership",
+    subText:
+      "Holders of ePassport will be eligible to get benefits and rewards. We will also be partnering with other projects to provide more benefits to our users.",
+  },
+  {
+    title: "Stamp Collection and Traveling",
+    subText:
+      "Users will be able to collect stamps from different countries and share their experiences with others on their ePassport. ",
+  },
+  {
+    title: "New round of ePassport Minting Stage",
+    subText:
+      "User will have chance to mint or upgrade their ePassports that will provide different properties and rewards.",
+  },
+] as const;
 
 const RoadMapItem = ({
   title,
@@ -27,6 +56,7 @@ const RoadMapItem = ({
 };
 
 const Roadmap = () => {
+  const { t } = useText();
   const revealRefs = useRef(new Array());
   revealRefs.current = [];
 
@@ -70,39 +100,21 @@ const Roadmap = () => {
 
   return (
     <section className={styles.Section} id="roadmap">
-      <h2 className={styles.Title}>Roadmap</h2>
+      <h2 className={styles.Title}>{t("Roadmap")}</h2>
       <div className={styles.Container}>
         <div className={styles.SvgContainer}>
           <DrawSvg />
         </div>
         <ul className={styles.Items}>
           <li className={styles.Item}>&nbsp;</li>
-          <RoadMapItem
-            addToReft={addToRefts}
-            title="The Grand Launch"
-            subText="A new era of ePassport collection, sharing and travelling begins.Launching collection, discord and website"
-          />
-          <RoadMapItem
-            addToReft={addToRefts}
-            title="ePassport Minting Stage"
-            subText="User will have chance to mint their first version ePassports. Passport is required in order to collect stamps and travel around the world."
-          />
-
-          <RoadMapItem
-            addToReft={addToRefts}
-            title="Reward and Partnership"
-            subText="Holders of ePassport will be eligible to get benefits and rewards. We will also be partnering with other projects to provide more benefits to our users."
-          />
-          <RoadMapItem
-            addToReft={addToRefts}
-            title="Stamp Collection and Traveling"
-            subText="Users will be able to collect stamps from different countries and share their experiences with others on their ePassport. "
-          />
-          <RoadMapItem
-            addToReft={addToRefts}
-            title="New round of ePassport Minting Stage"
-            subText="User will have chance to mint or upgrade their ePassports that will provide different properties and rewards."
-          />
+          {stages.map(({ title, subText }) => (
+            <RoadMapItem
+              key={title}
+              addToReft={addToRefts}
+              title={t(title)}
+              subText={t(subText)}
+            />
+          ))}
         </ul>
       </div>
     </section>

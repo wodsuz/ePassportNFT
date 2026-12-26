@@ -3,11 +3,13 @@ import styles from "./CoverVideo.module.scss";
 import Image from "next/image";
 
 import { prefersReducedMotion } from "../../lib/motion";
+import { useText } from "../../lib/useText";
 
 const POSTER = "/assets/hpPoster.svg";
 const ANIMATION = "/assets/hpGif.gif";
 
 const CoverVideo = () => {
+  const { t } = useText();
   const [src, setSrc] = useState(POSTER);
 
   // The animation is over 1 MB, so a light drawing of its first frame is shown
@@ -34,7 +36,7 @@ const CoverVideo = () => {
     <div className={styles.VideoContainer}>
       <Image
         src={src}
-        alt="Homepage ePassport gif"
+        alt={t("Homepage ePassport gif")}
         height={720}
         width={1280}
         priority

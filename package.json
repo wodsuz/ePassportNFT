@@ -2,7 +2,9 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "postbuild": "node scripts/afterBuild.ts",
     "dev": "next dev",
+    "indexnow": "node scripts/indexNow.ts",
     "start": "next start",
     "test": "node --test \"tests/*.test.ts\"",
     "typecheck": "tsc --noEmit"

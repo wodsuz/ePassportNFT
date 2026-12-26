@@ -7,8 +7,7 @@ import { Logo } from "../Logo";
 import { PageLinks } from "../PageLinks";
 import { SocialLinks } from "../SocialLinks";
 import type { Crumb } from "../../lib/structuredData";
-
-const home: Crumb = { name: "Home", path: "/" };
+import { useText } from "../../lib/useText";
 
 /** Simple page with text, for everything besides the home page. */
 const Page = ({
@@ -18,16 +17,25 @@ const Page = ({
   children,
 }: {
   title: string;
-  /** Left out for error pages, which have no address of their own. */
+  /**
+   * Address of the English version. Left out for error pages, which have no
+   * address of their own.
+   */
   path?: string;
   /** The pages between the home page and this one. */
   parents?: Crumb[];
   children: any;
 }) => {
+  const { t, link } = useText();
+  const trail = [
+    { name: t("Home"), path: "/" },
+    ...parents,
+    { name: title, path: path ?? "" },
+  ].map((crumb) => ({ ...crumb, path: link(crumb.path) }));
   return (
     <section className={styles.section}>
       <Logo />
-      {path && <Breadcrumbs trail={[home, ...parents, { name: title, path }]} />}
+      {path && <Breadcrumbs trail={trail} />}
       <h1 className={styles.title}>{title}</h1>
       <div className={styles.container}>{children}</div>
       <div className={styles.social}>

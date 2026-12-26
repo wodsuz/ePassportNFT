@@ -1,3 +1,5 @@
+import { pathLanguage, type Language } from "./language.ts";
+import { picturePath } from "./pictureName.ts";
 import type { Resource } from "./resources.ts";
 import { absoluteUrl, discordUrl, siteName, twitterUrl } from "./site.ts";
 
@@ -26,14 +28,19 @@ export const homeData = {
 };
 
 /** Describes any page of the site. */
-export const pageData = (title: string, description: string, path: string) => ({
+export const pageData = (
+  title: string,
+  description: string,
+  path: string,
+  language: Language
+) => ({
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": absoluteUrl(path),
   name: title.trim(),
   description,
   url: absoluteUrl(path),
-  inLanguage: "en",
+  inLanguage: language,
   isPartOf: {
     "@type": "WebSite",
     "@id": websiteId,
@@ -67,13 +74,18 @@ export const helpData = (
   })),
 });
 
-export const resourceData = ({ slug, title, description }: Resource) => ({
+export const resourceData = (
+  { title, description, published }: Resource,
+  path: string
+) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
   description,
-  url: absoluteUrl(`/resources/${slug}`),
-  image: absoluteUrl("/assets/hpGif.gif"),
+  datePublished: published,
+  inLanguage: pathLanguage(path),
+  url: absoluteUrl(path),
+  image: absoluteUrl(picturePath(path)),
   author: organization,
   publisher: organization,
 });

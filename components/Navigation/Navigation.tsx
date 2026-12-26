@@ -7,6 +7,7 @@ import { Logo } from "../Logo";
 import { DefaultButton, ThemeButton } from "../Buttons";
 import { SocialLinks } from "../SocialLinks";
 import { trackFirstUse } from "../../lib/analytics";
+import { useText } from "../../lib/useText";
 
 const sections = [
   { name: "Home", id: "navigation" },
@@ -17,9 +18,10 @@ const sections = [
   { name: "Faq", id: "faq" },
   { name: "Contact", id: "contact" },
   { name: "Whitepaper", id: "contact" },
-];
+] as const;
 
 const Navigation = () => {
+  const { t } = useText();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -33,7 +35,7 @@ const Navigation = () => {
     <section className={styles.section} id="navigation">
       <nav
         className={styles.navbar}
-        aria-label="Main"
+        aria-label={t("Main")}
         onKeyDown={(e) => {
           if (e.key !== "Escape" || !open) return;
           setOpen(false);
@@ -50,7 +52,7 @@ const Navigation = () => {
           type="button"
           ref={menuButton}
           className={styles.menuButton}
-          aria-label="Menu"
+          aria-label={t("Menu")}
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen(!open)}
@@ -66,7 +68,7 @@ const Navigation = () => {
           {sections.map(({ name, id }) => (
             <li key={name} className={styles.menuItem}>
               <a href={`#${id}`} onClick={() => setOpen(false)}>
-                {name}
+                {t(name)}
               </a>
             </li>
           ))}
@@ -81,7 +83,7 @@ const Navigation = () => {
           </li>
           <li className={styles.mobile}>
             <DefaultButton
-              text="Connect Wallet"
+              text={t("Connect Wallet")}
               link="https://google.com"
               onClick={trackFirstUse}
             />
@@ -90,7 +92,7 @@ const Navigation = () => {
 
         <div className={styles.desktop}>
           <DefaultButton
-            text="Connect Wallet"
+            text={t("Connect Wallet")}
             link="https://google.com"
             onClick={trackFirstUse}
           />

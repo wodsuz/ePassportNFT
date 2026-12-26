@@ -4,8 +4,11 @@ import styles from "./Faq.module.scss";
 import { Accordion } from "../Accordion";
 import { loadGsap } from "../../lib/loadGsap";
 import { prefersReducedMotion } from "../../lib/motion";
+import { helpQuestions as turkishQuestions } from "../../lib/tr/help";
+import { useText } from "../../lib/useText";
 
 const Faq = () => {
+  const { language, t } = useText();
   const ref = useRef(null);
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -33,6 +36,30 @@ const Faq = () => {
       if (t1) t1.kill();
     };
   }, []);
+
+  if (language === "tr") {
+    // Several English answers below are still filler text, so the Turkish page
+    // gives the answers of the help page.
+    const half = Math.ceil(turkishQuestions.length / 2);
+    return (
+      <section className={styles.Section} ref={ref} id="faq">
+        <h2 className={styles.Title}>{t("FAQ")}</h2>
+        <div className={styles.Container}>
+          {[turkishQuestions.slice(0, half), turkishQuestions.slice(half)].map(
+            (column) => (
+              <div className={styles.Box} key={column[0].question}>
+                {column.map(({ question, answer }) => (
+                  <Accordion key={question} title={question}>
+                    {answer}
+                  </Accordion>
+                ))}
+              </div>
+            )
+          )}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={styles.Section} ref={ref} id="faq">

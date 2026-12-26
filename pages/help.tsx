@@ -1,29 +1,44 @@
 import Link from "next/link";
 import { Header, Page, StructuredData } from "../components";
-import { helpQuestions } from "../lib/help";
+import { help } from "../lib/guides";
 import { helpData } from "../lib/structuredData";
+import { useText } from "../lib/useText";
 
 export default function HelpPage() {
+  const { language, t, link } = useText();
+  const questions = help[language];
   return (
     <>
       <Header
-        title="Help | ePassport NFT"
-        content="Answers to the first questions about ePassport: minting, costs, wallets, selling and stamps."
+        title={t("Help | ePassport NFT")}
+        content={t(
+          "Answers to the first questions about ePassport: minting, costs, wallets, selling and stamps."
+        )}
         path="/help"
       />
-      <StructuredData data={helpData(helpQuestions)} />
-      <Page title="Help" path="/help">
-        {helpQuestions.map(({ question, answer }) => (
+      <StructuredData data={helpData(questions)} />
+      <Page title={t("Help")} path="/help">
+        {questions.map(({ question, answer }) => (
           <div key={question}>
             <h2>{question}</h2>
             <p>{answer}</p>
           </div>
         ))}
-        <h2>Is your question not here?</h2>
-        <p>
-          See how to reach us on the <Link href="/contact">contact page</Link>,
-          or read more in our <Link href="/resources">resources</Link>.
-        </p>
+        <h2>{t("Is your question not here?")}</h2>
+        {language === "tr" ? (
+          <p>
+            Bize nasıl ulaşacağınızı{" "}
+            <Link href={link("/contact")}>iletişim sayfasında</Link> görün veya{" "}
+            <Link href={link("/resources")}>kaynaklarımızda</Link> daha
+            fazlasını okuyun.
+          </p>
+        ) : (
+          <p>
+            See how to reach us on the{" "}
+            <Link href={link("/contact")}>contact page</Link>, or read more in
+            our <Link href={link("/resources")}>resources</Link>.
+          </p>
+        )}
       </Page>
     </>
   );

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { feed, feedPath } from "../lib/feed.ts";
+import { guides, sections } from "../lib/guides.ts";
+import { languages, localPath } from "../lib/language.ts";
 import { siteUrl } from "../lib/site.ts";
 
 // Checks the pages as visitors get them, so it needs "npm run build" first.
@@ -52,13 +55,47 @@ test("every page describes itself and links to others", { skip }, () => {
     assert.ok(data.some((item) => item["@type"] === "WebPage"), page);
     assert.equal(
       data.some((item) => item["@type"] === "BreadcrumbList"),
-      html.includes('aria-label="Breadcrumbs"'),
+      /aria-label="(Breadcrumbs|Sayfa yolu)"/.test(html),
       page
     );
   });
 });
 
-test("every page has at least 120 words of text", { skip }, () => {
+test("every page names its language and links to its other versions", { skip }, () => {
+  checkPages((html, page) => {
+    const language = page === "tr.html" || page.startsWith("tr/") ? "tr" : "en";
+    assert.match(html, new RegExp(`<html[^>]* lang="${language}"`), page);
+    if (page === "404.html") return;
+
+    const versions = Array.from(
+      html.matchAll(/<link rel="alternate" hrefLang="([^"]*)" href="([^"]*)"/g)
+    );
+    assert.deepEqual(
+      versions.map((match) => match[1]),
+      ["en", "tr", "x-default"],
+      page
+    );
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)![1];
+    const own = versions.find((match) => match[1] === language)!;
+    assert.equal(own[2], canonical, page);
+    for (const [, , url] of versions) {
+      const path = new URL(url).pathname.slice(1) || "index";
+      assert.ok(pages.includes(`${path}.html`), url);
+    }
+  });
+});
+
+test("links on a Turkish page stay in Turkish", { skip }, () => {
+  checkPages((html, page) => {
+    if (page !== "tr.html" && !page.startsWith("tr/")) return;
+    for (const [link, path] of html.matchAll(/<a [^>]*?href="(\/[^"]*)"[^>]*>/g)) {
+      if (path.startsWith("/assets/")) continue;
+      assert.ok(/^\/tr(\/|$)/.test(path) || link.includes('hrefLang="en"'), `${page}: ${link}`);
+    }
+  });
+});
+
+test("every page has enough text", { skip }, () => {
   checkPages((html, page) => {
     if (page === "404.html") return;
     const words = html
@@ -66,7 +103,9 @@ test("every page has at least 120 words of text", { skip }, () => {
       .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
       .replace(/<[^>]*>/g, " ")
       .match(/[\p{L}\d]+/gu)!;
-    assert.ok(words.length >= 120, `${page}: ${words.length}`);
+    // Turkish says the same with fewer, longer words.
+    const least = page.startsWith("tr") ? 90 : 120;
+    assert.ok(words.length >= least, `${page}: ${words.length}`);
   });
 });
 
@@ -81,10 +120,32 @@ test("every link and button has a name", { skip }, () => {
   });
 });
 
-test("the sharing image of every page exists", { skip }, () => {
+test("every page has its own sharing image", { skip }, () => {
+  const seen = new Set<string>();
   checkPages((html, page) => {
     const image = html.match(/<meta property="og:image" content="([^"]*)"/)![1];
     assert.ok(image.startsWith(`${siteUrl}/`), page);
     assert.ok(existsSync(new URL(image.slice(siteUrl.length + 1), out)), page);
+    if (page === "404.html") return;
+    assert.ok(!seen.has(image), `${page}: ${image}`);
+    seen.add(image);
+  });
+});
+
+test("the feeds list every guide and are linked from the pages", { skip }, () => {
+  for (const language of languages) {
+    const text = readFileSync(new URL(`.${feedPath(language)}`, out), "utf8");
+    assert.equal(text, feed(language));
+    for (const section of sections) {
+      for (const { slug } of guides[language][section]) {
+        const path = localPath(`/${section}/${slug}`, language);
+        assert.ok(text.includes(`<link>${siteUrl}${path}</link>`), path);
+      }
+    }
+    assert.ok(!text.includes("Invalid Date"));
+  }
+  checkPages((html, page) => {
+    const language = page.startsWith("tr") ? "tr" : "en";
+    assert.ok(html.includes(`href="${feedPath(language)}"`), page);
   });
 });

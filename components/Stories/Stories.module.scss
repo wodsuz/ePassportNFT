@@ -1,0 +1,47 @@
+.section {
+  width: 100%;
+  padding: 2rem 1rem;
+  background-color: #fff;
+  color: #202020;
+  [data-theme="dark"] & {
+    background-color: #202020;
+    color: #fff;
+  }
+}
+
+.title {
+  font-size: 3em;
+  text-align: center;
+  @media (max-width: 40em) {
+    font-size: 2em;
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.story {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  padding: 1rem;
+  border: 1px solid #202020;
+  [data-theme="dark"] & {
+    border: 1px solid #fff;
+  }
+  border-radius: 10px;
+  line-height: 1.5;
+
+  figcaption {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

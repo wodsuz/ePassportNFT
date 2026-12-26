@@ -24,6 +24,18 @@ test("https and local pages are served", async () => {
   }
 });
 
+test("the IndexNow key is shown at its own address once it is set", async () => {
+  const request = () => new Request("https://example.com/abcd1234.txt");
+  const without = await worker.fetch(request(), env);
+  assert.equal(await without.text(), "page");
+
+  const withKey = { ...env, INDEXNOW_KEY: "abcd1234" };
+  const shown = await worker.fetch(request(), withKey);
+  assert.equal(await shown.text(), "abcd1234");
+  const other = await worker.fetch(new Request("https://example.com/"), withKey);
+  assert.equal(await other.text(), "page");
+});
+
 test("policy reports are accepted by POST only", async (t) => {
   const log = t.mock.method(console, "log", () => {});
   const url = "https://example.com/csp-report";

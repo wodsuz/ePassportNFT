@@ -10,8 +10,10 @@ import {
   newsletterFormUrl,
   newsletterUnsubscribeUrl,
 } from "../../lib/newsletter";
+import { useText } from "../../lib/useText";
 
 const Newsletter = () => {
+  const { t, link } = useText();
   const [campaign, setCampaign] = useState<Campaign>({});
 
   if (!newsletterEnabled) return null;
@@ -25,34 +27,38 @@ const Newsletter = () => {
       onSubmit={trackSignUp}
     >
       <p>
-        <strong>Not ready to join yet?</strong> Leave your email and hear about
-        the next steps on our roadmap, such as the minting stage, without
-        checking back yourself.
+        <strong>{t("Not ready to join yet?")}</strong>{" "}
+        {t(
+          "Leave your email and hear about the next steps on our roadmap, such as the minting stage, without checking back yourself."
+        )}
       </p>
-      <label htmlFor="newsletter-email">Get ePassport news by email</label>
+      <label htmlFor="newsletter-email">
+        {t("Get ePassport news by email")}
+      </label>
       <div className={styles.row}>
         <input
           id="newsletter-email"
           type="email"
           name={newsletterEmailField}
-          placeholder="Email"
+          placeholder={t("Email")}
           autoComplete="email"
           required
         />
-        <button type="submit">Sign up</button>
+        <button type="submit">{t("Sign up")}</button>
       </div>
       <label className={styles.consent}>
         <input type="checkbox" name="consent" value="yes" required />
         <span>
-          I agree to receive ePassport news by email. I can{" "}
+          {t("I agree to receive ePassport news by email. I can")}{" "}
           <a
             href={newsletterUnsubscribeUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            unsubscribe
+            {t("unsubscribe")}
           </a>{" "}
-          at any time. See <Link href="/privacy">Privacy</Link>.
+          {t("at any time. See")}{" "}
+          <Link href={link("/privacy")}>{t("Privacy")}</Link>.
         </span>
       </label>
       {Object.entries(campaign).map(([tag, value]) => (

@@ -5,18 +5,15 @@ import { needsChoice } from "../AdConsent";
 import { Page } from "../Page";
 import { googleAdsId } from "../../lib/ads";
 import { plausibleDomain } from "../../lib/analytics";
-import { saveChoice } from "../../lib/consent";
+import { askAgain } from "../../lib/consent";
+import { winner } from "../../lib/experiment";
 import {
   newsletterEnabled,
   newsletterUnsubscribeUrl,
 } from "../../lib/newsletter";
 
+/** The Turkish version is in TurkishPrivacy.tsx. Change both together. */
 const Privacy = () => {
-  const askAgain = () => {
-    saveChoice(null);
-    window.location.reload();
-  };
-
   return (
     <Page title="Privacy" path="/privacy">
       <p>
@@ -30,6 +27,15 @@ const Privacy = () => {
           count page visits, clicks on our Discord invite and OpenSea links,
           newsletter sign-ups and the first use of the main buttons. It sets no
           cookies.
+        </p>
+      )}
+      {plausibleDomain && !winner && (
+        <p>
+          We compare two versions of the buttons at the top of the home page.
+          Chance decides which one you see, and we count how often each version
+          leads to our Discord. If you declined our question about this, you do
+          not take part. Your version is only saved in your own browser if you
+          allow it.
         </p>
       )}
       {googleAdsId && (
@@ -56,7 +62,9 @@ const Privacy = () => {
       )}
       <p>
         If you switch between the light and dark theme, your choice is saved in
-        your own browser so the site can remember it.
+        your own browser so the site can remember it. The same goes for the
+        invitation to our Discord that can appear on a guide: your browser
+        remembers that you saw it, so that it does not come back.
       </p>
       <p>
         If you arrive through a link with campaign tags, for example from an ad

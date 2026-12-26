@@ -1,5 +1,6 @@
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
+  INDEXNOW_KEY?: string;
 }
 
 const MAX_REPORT_LENGTH = 4000;
@@ -26,6 +27,13 @@ const worker = {
       const report = await request.text();
       console.log("csp-report", report.slice(0, MAX_REPORT_LENGTH));
       return new Response(null, { status: 204 });
+    }
+
+    // Proves to IndexNow that the messages about changed pages come from us.
+    if (env.INDEXNOW_KEY && url.pathname === `/${env.INDEXNOW_KEY}.txt`) {
+      return new Response(env.INDEXNOW_KEY, {
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
     }
 
     return env.ASSETS.fetch(request);

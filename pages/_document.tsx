@@ -1,11 +1,18 @@
-import { Html, Head, Main, NextScript } from "next/document";
+import {
+  Html,
+  Head,
+  Main,
+  NextScript,
+  type DocumentProps,
+} from "next/document";
 import { plausibleDomain } from "../lib/analytics";
+import { pathLanguage } from "../lib/language";
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
-export default function Document() {
+export default function Document({ __NEXT_DATA__ }: DocumentProps) {
   return (
-    <Html lang="en" data-scroll-behavior="smooth">
+    <Html lang={pathLanguage(__NEXT_DATA__.page)} data-scroll-behavior="smooth">
       <Head>
         <meta charSet="utf-8" />
         {googleSiteVerification && (
@@ -20,11 +27,20 @@ export default function Document() {
           data-project="26318a1c-5dbe-4f0a-9360-f7576f99750f"
         />
         {plausibleDomain && (
-          <script
-            defer
-            src="https://plausible.io/js/script.js"
-            data-domain={plausibleDomain}
-          />
+          <>
+            {/* Keeps events that happen before the script below has loaded. */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}",
+              }}
+            />
+            <script
+              defer
+              src="https://plausible.io/js/script.js"
+              data-domain={plausibleDomain}
+            />
+          </>
         )}
       </Head>
       <body>

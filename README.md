@@ -15,6 +15,46 @@ Cloudflare Worker.
 `.env.example` names every setting. They are read when the site is built, and a
 feature stays hidden until its settings are filled in.
 
+Three things are filled in elsewhere:
+
+- `lib/stories.ts` holds real stories of customers who agreed to be named.
+- `lib/video.ts` names the product video and its captions in `public/assets`.
+- `public/.well-known/security.txt` has an end date. Move it a year ahead before
+  it passes.
+
+## Languages
+
+English pages have no prefix and Turkish pages start with `/tr`. Short texts are
+in `lib/tr/texts.ts`, guides in `lib/tr`, and longer pages in `pages/tr`. The
+type check and the tests fail when a translation is missing. After adding a page,
+also add it to `public/sitemap.xml` and `lib/pictures.ts`.
+
+## Tell search engines about changes
+
+`npm run indexnow` sends the addresses of new, changed and removed pages to
+IndexNow, which passes them on to Bing and other search engines.
+
+1. Think of a key of 8 to 128 letters and digits.
+2. Give it to the Worker once: `npx wrangler secret put INDEXNOW_KEY`.
+3. After each time the site goes online, run `npm run indexnow` with the same key
+   in the environment setting `INDEXNOW_KEY`.
+
+Without the setting nothing is sent. What was sent last is kept in
+`.indexnow.json` on the computer that sent it.
+
+## Home page experiment
+
+Visitors see the first screen with only the "Explore" button, or with a button to
+our Discord next to it. The test runs once `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set.
+
+1. In Plausible, add the goals `Home Buttons Shown` and `Join Discord`, and the
+   custom property `home_buttons`.
+2. Let it run for at least two full weeks, until each version was shown a few
+   hundred times. Do not stop early because one version is ahead.
+3. For each version, divide `Join Discord` by `Home Buttons Shown`.
+4. Put the name of the better version in `winner` in `lib/experiment.ts`.
+   Everyone sees it from then on. Without a clear difference, keep `explore`.
+
 ## Plan for the major dependency upgrades
 
 Take one step at a time. After each step, run the type check, the build and the

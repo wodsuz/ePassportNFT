@@ -2,16 +2,19 @@ import React from "react";
 import styles from "./Team.module.scss";
 
 import { Confetti } from "../Confetti";
+import type { Text } from "../../lib/tr/texts";
+import { useText } from "../../lib/useText";
 
 const MemberComponent = ({
   img,
   name = " ",
-  position = "",
+  position,
 }: {
   img: string;
   name: string;
-  position: string;
+  position: Text;
 }) => {
+  const { t } = useText();
   return (
     <div className={styles.Item}>
       <div className={styles.ImageContainer}>
@@ -25,16 +28,17 @@ const MemberComponent = ({
         />
       </div>
       <h3 className={styles.Name}>{name}</h3>
-      <p className={styles.Position}>{position}</p>
+      <p className={styles.Position}>{t(position)}</p>
     </div>
   );
 };
 
 const Team = () => {
+  const { t } = useText();
   return (
     <section className={styles.Section} id="team">
       <Confetti />
-      <h2 className={styles.Title}>Team</h2>
+      <h2 className={styles.Title}>{t("Team")}</h2>
       <div className={styles.Container}>
         <MemberComponent
           img="/assets/Nfts/bighead-5.svg"

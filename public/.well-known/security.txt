@@ -1,0 +1,5 @@
+# Found a security problem on this site? Please tell us first.
+Contact: https://epassport-nft.ongun-demirag.workers.dev/contact
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, tr
+Canonical: https://epassport-nft.ongun-demirag.workers.dev/.well-known/security.txt

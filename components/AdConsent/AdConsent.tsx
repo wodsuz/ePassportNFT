@@ -6,11 +6,13 @@ import { googleAdsId, loadGoogleAds } from "../../lib/ads";
 import { plausibleDomain } from "../../lib/analytics";
 import { readChoice, saveChoice, type Choice } from "../../lib/consent";
 import { newsletterEnabled } from "../../lib/newsletter";
+import { useText } from "../../lib/useText";
 
 /** Without one of these nothing is tracked that needs consent. */
 export const needsChoice = !!googleAdsId || !!plausibleDomain || newsletterEnabled;
 
 const AdConsent = () => {
+  const { t, link } = useText();
   const [asking, setAsking] = useState(false);
 
   useEffect(() => {
@@ -28,19 +30,23 @@ const AdConsent = () => {
 
   if (!asking) return null;
   return (
-    <div className={styles.box} role="region" aria-label="Cookie choice">
+    <div className={styles.box} role="region" aria-label={t("Cookie choice")}>
       <p>
         {googleAdsId
-          ? "May we use Google Ads cookies and remember which link brought you here, to see which of our ads work?"
-          : "May we remember in your browser which link brought you here, to see which of our posts work?"}{" "}
-        <Link href="/privacy">Privacy</Link>
+          ? t(
+              "May we use Google Ads cookies and remember which link brought you here and which version of the home page you saw, to see which of our ads and pages work?"
+            )
+          : t(
+              "May we remember in your browser which link brought you here and which version of the home page you saw, to see which of our posts and pages work?"
+            )}{" "}
+        <Link href={link("/privacy")}>{t("Privacy")}</Link>
       </p>
       <div className={styles.buttons}>
         <button type="button" onClick={() => choose("declined")}>
-          Decline
+          {t("Decline")}
         </button>
         <button type="button" onClick={() => choose("allowed")}>
-          Allow
+          {t("Allow")}
         </button>
       </div>
     </div>

@@ -2,6 +2,10 @@ export type Resource = {
   slug: string;
   title: string;
   description: string;
+  /** Day the page came online, as year-month-day. */
+  published: string;
+  /** Number of the passport design shown on the page. */
+  design?: number;
   sections: { heading: string; text: string }[];
 };
 
@@ -11,6 +15,7 @@ export const resources: Resource[] = [
     title: "What is an NFT passport?",
     description:
       "What an NFT passport is, what you own when you have one, and what it is not.",
+    published: "2026-12-25",
     sections: [
       {
         heading: "A collectible with one owner",
@@ -31,6 +36,7 @@ export const resources: Resource[] = [
     title: "What does an NFT really cost?",
     description:
       "The price, the network fee and the marketplace fee: what you pay when you mint, buy or sell an NFT.",
+    published: "2026-12-25",
     sections: [
       {
         heading: "The price",
@@ -55,6 +61,7 @@ export const resources: Resource[] = [
     title: "How do I keep my NFT wallet safe?",
     description:
       "Simple habits that protect your wallet and your NFTs against the most common scams.",
+    published: "2026-12-25",
     sections: [
       {
         heading: "Never share your recovery phrase",

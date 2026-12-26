@@ -15,6 +15,9 @@
 # production
 /build
 
+# what was last sent to the search engines
+/.indexnow.json
+
 # misc
 .DS_Store
 

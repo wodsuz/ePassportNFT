@@ -4,8 +4,9 @@ import { ThemeProvider } from "next-themes";
 import type { AppProps } from "next/app";
 
 import { AdConsent } from "../components/AdConsent";
+import { Offer } from "../components/Offer";
 import { saveCampaign } from "../lib/campaign";
-import { forgetTracking, readChoice } from "../lib/consent";
+import { forgetSaved, readChoice } from "../lib/consent";
 import { Outfit } from "next/font/google";
 // If loading a variable font, you don't need to specify the font weight
 const outfit = Outfit({
@@ -15,7 +16,8 @@ const outfit = Outfit({
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   useEffect(() => {
-    if (readChoice() !== "allowed") forgetTracking();
+    // The page itself runs first and may already keep something for this visit.
+    if (readChoice() !== "allowed") forgetSaved();
     saveCampaign(window.location.search);
   }, []);
 
@@ -24,6 +26,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       <main className={outfit.className}>
         <Component {...pageProps} />
         <AdConsent />
+        <Offer />
       </main>
     </ThemeProvider>
   );

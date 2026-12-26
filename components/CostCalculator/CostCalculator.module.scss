@@ -1,0 +1,44 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem 0;
+
+  label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 11px;
+    font: inherit;
+    border: 1px solid #767676;
+    border-radius: 5px;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.25rem;
+  }
+}
+
+.result {
+  padding: 1rem;
+  border: 1px solid #202020;
+  border-radius: 10px;
+  [data-theme="dark"] & {
+    border: 1px solid #fff;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+  }
+
+  dd {
+    text-align: right;
+    font-weight: 600;
+  }
+}

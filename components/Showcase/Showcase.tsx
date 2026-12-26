@@ -2,6 +2,8 @@ import React, { useRef } from "react";
 import styles from "./Showcase.module.scss";
 import Image from "next/image";
 
+import { useText } from "../../lib/useText";
+
 const NftItem = ({
   img,
   number = 0,
@@ -13,6 +15,7 @@ const NftItem = ({
   price: number;
   passRef: any;
 }) => {
+  const { t } = useText();
   let play = (e: any) => {
     passRef.current.style.animationPlayState = "running";
   };
@@ -27,7 +30,7 @@ const NftItem = ({
     >
       <img
         src={img}
-        alt="ePassport showcase image"
+        alt={t("ePassport showcase image")}
         width={1045}
         height={1018}
         loading="lazy"
@@ -39,11 +42,11 @@ const NftItem = ({
           <p>#{number} </p>
         </div>
         <div>
-          <span>Price</span>
+          <span>{t("Price")}</span>
           <div className={styles.Price}>
             <Image
               src="/assets/icons8-ethereum-48.png"
-              alt="Eth symbol"
+              alt={t("Eth symbol")}
               width={100}
               height={100}
             />

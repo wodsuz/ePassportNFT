@@ -1,0 +1,35 @@
+# ePassport NFT
+
+> ePassport is a collection of digital passports as NFTs. The passports are ERC-721 tokens on the Ethereum blockchain and their files are hosted on IPFS. An ePassport is a collectible: it is not a travel document and does not prove who you are.
+
+Minting is not open yet. It is a stage on the roadmap, after the launch of the collection. Collecting stamps from different countries is a later stage. The team answers questions on Discord and on X (@ePassport_nft).
+
+## Main pages
+
+- [Home](https://epassport-nft.ongun-demirag.workers.dev/): the designs, the roadmap, the team and common questions
+- [Help](https://epassport-nft.ongun-demirag.workers.dev/help): minting, costs, wallets, selling and stamps
+- [Contact](https://epassport-nft.ongun-demirag.workers.dev/contact): how to reach the team
+- [NFT cost calculator](https://epassport-nft.ongun-demirag.workers.dev/nft-cost-calculator): free tool for the total cost and the break-even sale price, no account needed
+- [Turkish version](https://epassport-nft.ongun-demirag.workers.dev/tr): every page also exists in Turkish, at the same address after /tr
+
+## Guides
+
+- [Resources](https://epassport-nft.ongun-demirag.workers.dev/resources): all guides
+- [What is an NFT passport?](https://epassport-nft.ongun-demirag.workers.dev/resources/what-is-an-nft-passport): what you own when you have one, and what it is not
+- [What does an NFT really cost?](https://epassport-nft.ongun-demirag.workers.dev/resources/what-does-an-nft-cost): the price, the network fee and the marketplace fee
+- [How do I keep my NFT wallet safe?](https://epassport-nft.ongun-demirag.workers.dev/resources/keep-your-wallet-safe): habits that protect against common scams
+
+## How to
+
+- [How to](https://epassport-nft.ongun-demirag.workers.dev/how-to): all how-to pages
+- [Give an NFT as a gift](https://epassport-nft.ongun-demirag.workers.dev/how-to/give-an-nft-as-a-gift)
+- [Sell an NFT](https://epassport-nft.ongun-demirag.workers.dev/how-to/sell-an-nft)
+- [Find an NFT that does not show in your wallet](https://epassport-nft.ongun-demirag.workers.dev/how-to/find-your-nft-in-your-wallet)
+- [Check an NFT before you buy it](https://epassport-nft.ongun-demirag.workers.dev/how-to/check-an-nft-before-you-buy)
+- [Collect digital travel stamps](https://epassport-nft.ongun-demirag.workers.dev/how-to/collect-digital-travel-stamps)
+
+## Optional
+
+- [Press kit](https://epassport-nft.ongun-demirag.workers.dev/press): facts, pictures and a contact for journalists
+- [Terms of use](https://epassport-nft.ongun-demirag.workers.dev/terms)
+- [Privacy](https://epassport-nft.ongun-demirag.workers.dev/privacy)

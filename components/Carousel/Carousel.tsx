@@ -5,11 +5,13 @@ import Image from "next/image";
 import { cardStyle, nextCard, swipeStep } from "../../lib/cards";
 import { prefersReducedMotion } from "../../lib/motion";
 import { useInView } from "../../lib/useInView";
+import { useText } from "../../lib/useText";
 
 const CARD_COUNT = 16;
 const AUTOPLAY_DELAY = 1800;
 
 const Carousel = () => {
+  const { t } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const dragStart = useRef<number | null>(null);
@@ -64,7 +66,10 @@ const Carousel = () => {
                   width={1045}
                   height={1020}
                   src={`/assets/Nfts/Group ${index + 1}.svg`}
-                  alt={`ePassport design ${index + 1} of ${CARD_COUNT}`}
+                  alt={t("ePassport design {number} of {count}", {
+                    number: index + 1,
+                    count: CARD_COUNT,
+                  })}
                   draggable={false}
                 />
               )}
@@ -74,14 +79,14 @@ const Carousel = () => {
         <button
           type="button"
           className={styles.Previous}
-          aria-label="Previous ePassport"
+          aria-label={t("Previous ePassport")}
           disabled={active === 0}
           onClick={() => show(active - 1)}
         />
         <button
           type="button"
           className={styles.Next}
-          aria-label="Next ePassport"
+          aria-label={t("Next ePassport")}
           disabled={active === CARD_COUNT - 1}
           onClick={() => show(active + 1)}
         />

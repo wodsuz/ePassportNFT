@@ -3,7 +3,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cardStyle, nextCard, swipeStep } from "../lib/cards.ts";
 import { helpQuestions } from "../lib/help.ts";
-import { resources } from "../lib/resources.ts";
+import { guides, help, sections } from "../lib/guides.ts";
+import {
+  englishPath,
+  languages,
+  localPath,
+  pathLanguage,
+} from "../lib/language.ts";
 import { shareOnXUrl } from "../lib/share.ts";
 import { absoluteUrl } from "../lib/site.ts";
 import { breadcrumbData, helpData } from "../lib/structuredData.ts";
@@ -11,15 +17,27 @@ import { breadcrumbData, helpData } from "../lib/structuredData.ts";
 const read = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
+/** Page files in a folder, without the error pages. */
+const pageFiles = (folder: string) =>
+  readdirSync(new URL(`../${folder}`, import.meta.url), { recursive: true })
+    .map((file) => String(file).replaceAll("\\", "/"))
+    .filter((file) => file.endsWith(".tsx") && !/^(_|404)/.test(file));
+
+const englishFiles = pageFiles("pages").filter((file) => !file.startsWith("tr/"));
+
 test("the sitemap lists exactly the public pages", () => {
-  const pages = readdirSync(new URL("../pages", import.meta.url))
-    .filter((file) => file.endsWith(".tsx") && !/^(_|404)/.test(file))
-    .map((file) => `/${file.replace(/(index)?\.tsx$/, "")}`);
-  const expected = [
+  const pages = englishFiles
+    .filter((file) => !file.includes("["))
+    .map((file) => `/${file.replace(/\/?(index)?\.tsx$/, "")}`);
+  const english = [
     ...pages,
-    "/resources",
-    ...resources.map(({ slug }) => `/resources/${slug}`),
-  ].map(absoluteUrl);
+    ...sections.flatMap((section) =>
+      guides.en[section].map(({ slug }) => `/${section}/${slug}`)
+    ),
+  ];
+  const expected = languages.flatMap((language) =>
+    english.map((path) => absoluteUrl(localPath(path, language)))
+  );
 
   const listed = Array.from(
     read("public/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g),
@@ -28,11 +46,62 @@ test("the sitemap lists exactly the public pages", () => {
   assert.deepEqual(listed.sort(), expected.sort());
 });
 
+test("every page, guide and answer has a Turkish version", () => {
+  assert.deepEqual(pageFiles("pages/tr").sort(), englishFiles.sort());
+  for (const section of sections) {
+    const [english, turkish] = [guides.en[section], guides.tr[section]];
+    assert.deepEqual(
+      turkish.map(({ slug, sections }) => [slug, sections.length]),
+      english.map(({ slug, sections }) => [slug, sections.length])
+    );
+    for (const { title } of turkish) {
+      assert.ok(!english.some((guide) => guide.title === title), title);
+    }
+  }
+  assert.equal(help.tr.length, help.en.length);
+});
+
+test("addresses switch between the languages", () => {
+  assert.equal(localPath("/", "tr"), "/tr");
+  assert.equal(localPath("/help", "tr"), "/tr/help");
+  assert.equal(localPath("/help", "en"), "/help");
+  assert.equal(englishPath("/tr"), "/");
+  assert.equal(englishPath("/tr/help"), "/help");
+  assert.equal(englishPath("/travel"), "/travel");
+  assert.equal(pathLanguage("/tr/how-to/[slug]"), "tr");
+  assert.equal(pathLanguage("/travel"), "en");
+});
+
 test("robots.txt links to the sitemap", () => {
   assert.ok(
     read("public/robots.txt").includes(
       `Sitemap: ${absoluteUrl("/sitemap.xml")}`
     )
+  );
+});
+
+test("llms.txt describes the site and only links to public pages", () => {
+  const text = read("public/llms.txt");
+  assert.match(text, /^# ePassport NFT\r?\n\r?\n> /);
+  const links = Array.from(text.matchAll(/\]\((.*?)\)/g), (match) => match[1]);
+  assert.ok(links.length >= 5);
+  const sitemap = read("public/sitemap.xml");
+  for (const link of links) assert.ok(sitemap.includes(`<loc>${link}</loc>`), link);
+});
+
+test("security.txt names a contact page of this site and an end date", () => {
+  const text = read("public/.well-known/security.txt");
+  assert.ok(text.includes(`Contact: ${absoluteUrl("/contact")}`));
+  assert.ok(
+    text.includes(`Canonical: ${absoluteUrl("/.well-known/security.txt")}`)
+  );
+  assert.ok(Date.parse(text.match(/^Expires: (.*)$/m)![1]) > 0);
+});
+
+test("other sites cannot keep a hold on our window", () => {
+  assert.match(
+    read("public/_headers"),
+    /^  Cross-Origin-Opener-Policy: same-origin$/m
   );
 });
 

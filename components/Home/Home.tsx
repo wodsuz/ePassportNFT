@@ -5,8 +5,10 @@ import { useTheme } from "next-themes";
 
 import { CoverVideo } from "../CoverVideo";
 import { TypeWriterText } from "../TypeWriterText";
+import { useText } from "../../lib/useText";
 
 const Home = () => {
+  const { t } = useText();
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -28,14 +30,14 @@ const Home = () => {
           {mounted && resolvedTheme === "dark" ? (
             <Image
               src="/assets/Rounded-Text-White.png"
-              alt="Homepage bottom left text white"
+              alt={t("Homepage bottom left text white")}
               width={100}
               height={100}
             />
           ) : (
             <Image
               src="/assets/Rounded-Text-Black.png"
-              alt="Homepage bottom left text dark"
+              alt={t("Homepage bottom left text dark")}
               width={100}
               height={100}
             />

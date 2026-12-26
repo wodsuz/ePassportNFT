@@ -4,11 +4,13 @@ import styles from "./Breadcrumbs.module.scss";
 
 import { StructuredData } from "../StructuredData";
 import { breadcrumbData, type Crumb } from "../../lib/structuredData";
+import { useText } from "../../lib/useText";
 
 /** The way from the home page to this page. The last step is the page itself. */
 const Breadcrumbs = ({ trail }: { trail: Crumb[] }) => {
+  const { t } = useText();
   return (
-    <nav aria-label="Breadcrumbs">
+    <nav aria-label={t("Breadcrumbs")}>
       <StructuredData name="breadcrumbs" data={breadcrumbData(trail)} />
       <ol className={styles.trail}>
         {trail.map(({ name, path }, index) => (

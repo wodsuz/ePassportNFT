@@ -1,0 +1,27 @@
+.section {
+  width: 100%;
+  padding: 2rem 1rem;
+  background-color: #fff;
+  color: #202020;
+  [data-theme="dark"] & {
+    background-color: #202020;
+    color: #fff;
+  }
+}
+
+.title {
+  font-size: 3em;
+  text-align: center;
+  @media (max-width: 40em) {
+    font-size: 2em;
+  }
+}
+
+.video {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
+  margin: 2rem auto 0 auto;
+  border-radius: 10px;
+}
