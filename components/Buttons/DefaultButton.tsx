@@ -12,15 +12,22 @@ const DefaultButton = ({
   link: string;
   onClick?: () => void;
 }) => {
+  if (link.startsWith("#")) {
+    return (
+      <a href={link} className={styles.button} onClick={onClick}>
+        {text}
+      </a>
+    );
+  }
   return (
     <Link
       href={link}
-      aria-label={text}
+      className={styles.button}
       target="_blank"
       rel="noreferrer"
       onClick={onClick}
     >
-      <div className={styles.button}>{text} </div>
+      {text}
     </Link>
   );
 };

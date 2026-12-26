@@ -22,6 +22,12 @@
   }
 }
 
+.social {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem auto 0 auto;
+}
+
 .container {
   width: 100%;
   max-width: 45rem;

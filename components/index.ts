@@ -12,5 +12,7 @@ export { Contact } from "./Contact";
 export { ScrollToTop } from "./ScrollToTop";
 export { Privacy } from "./Privacy";
 export { Page } from "./Page";
+export { ErrorPage } from "./ErrorPage";
 export { Share } from "./Share";
+export { Newsletter } from "./Newsletter";
 export { StructuredData } from "./StructuredData";

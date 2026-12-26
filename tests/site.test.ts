@@ -6,14 +6,14 @@ import { helpQuestions } from "../lib/help.ts";
 import { resources } from "../lib/resources.ts";
 import { shareOnXUrl } from "../lib/share.ts";
 import { absoluteUrl } from "../lib/site.ts";
-import { helpData } from "../lib/structuredData.ts";
+import { breadcrumbData, helpData } from "../lib/structuredData.ts";
 
 const read = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("the sitemap lists exactly the public pages", () => {
   const pages = readdirSync(new URL("../pages", import.meta.url))
-    .filter((file) => file.endsWith(".tsx") && !file.startsWith("_"))
+    .filter((file) => file.endsWith(".tsx") && !/^(_|404)/.test(file))
     .map((file) => `/${file.replace(/(index)?\.tsx$/, "")}`);
   const expected = [
     ...pages,
@@ -46,8 +46,61 @@ test("the security policy allows the visit counter and only reports", () => {
   assert.ok(policy.includes("report-uri /csp-report"));
 });
 
+test("pages cannot use the camera, microphone or location", () => {
+  assert.match(
+    read("public/_headers"),
+    /^  Permissions-Policy: camera=\(\), microphone=\(\), geolocation=\(\)/m
+  );
+});
+
+test("pages are checked again soon and hashed files are kept", () => {
+  const [pages, hashed, assets] = Array.from(
+    read("public/_headers").matchAll(/^  Cache-Control: (.*)$/gm),
+    (match) => match[1]
+  );
+  assert.ok(pages.includes("max-age=300, must-revalidate"));
+  assert.ok(hashed.includes("immutable"));
+  assert.ok(assets.includes("max-age=86400"));
+  // Without this the rule for all pages would be added to the other two.
+  assert.equal(read("public/_headers").match(/^  ! Cache-Control$/gm)!.length, 2);
+});
+
+test("the example file names every setting and holds no value", () => {
+  const used = new Set<string>();
+  for (const folder of ["lib", "components", "pages"]) {
+    const files = readdirSync(new URL(`../${folder}`, import.meta.url), {
+      recursive: true,
+    }).map(String);
+    for (const file of files.filter((name) => /\.tsx?$/.test(name))) {
+      const code = read(`${folder}/${encodeURI(file.replaceAll("\\", "/"))}`);
+      for (const [, name] of code.matchAll(/process\.env\.(\w+)/g)) {
+        used.add(name);
+      }
+    }
+  }
+
+  const lines = read(".env.example")
+    .split(/\r?\n/)
+    .filter((line) => line && !line.startsWith("#"));
+  assert.deepEqual(lines.sort(), [...used].map((name) => `${name}=`).sort());
+});
+
 test("the help page data holds every question", () => {
   assert.equal(helpData(helpQuestions).mainEntity.length, helpQuestions.length);
+});
+
+test("breadcrumbs are numbered and have full addresses", () => {
+  const { itemListElement } = breadcrumbData([
+    { name: "Home", path: "/" },
+    { name: "Help", path: "/help" },
+  ]);
+  assert.deepEqual(
+    itemListElement.map(({ position, item }) => [position, item]),
+    [
+      [1, absoluteUrl("/")],
+      [2, absoluteUrl("/help")],
+    ]
+  );
 });
 
 test("a shared post contains the text and the page", () => {

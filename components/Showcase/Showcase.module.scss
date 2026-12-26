@@ -51,6 +51,16 @@
   animation: move linear infinite reverse;
 }
 
+/* The rows stand still, so every passport gets a place on the screen. */
+@media (prefers-reduced-motion: reduce) {
+  .Row,
+  .InvRow {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+  }
+}
+
 .ImgContainer {
   width: 15rem;
   margin: 0 1rem;
@@ -94,13 +104,13 @@
     font-size: 0.875em;
     color: rgba(255, 255, 255, 0.5);
     [data-theme="dark"] & {
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.75);
     }
     font-weight: 600;
     line-height: 1.5rem;
   }
 
-  h1 {
+  p {
     font-size: 1em;
     color: #fff;
     [data-theme="dark"] & {

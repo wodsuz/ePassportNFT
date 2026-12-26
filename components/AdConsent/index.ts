@@ -1,1 +1,1 @@
-export { default as AdConsent } from "./AdConsent";
+export { default as AdConsent, needsChoice } from "./AdConsent";

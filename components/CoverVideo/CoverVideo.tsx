@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import styles from "./CoverVideo.module.scss";
 import Image from "next/image";
 
+import { prefersReducedMotion } from "../../lib/motion";
+
 const POSTER = "/assets/hpPoster.svg";
 const ANIMATION = "/assets/hpGif.gif";
 
@@ -11,7 +13,7 @@ const CoverVideo = () => {
   // The animation is over 1 MB, so a light drawing of its first frame is shown
   // until the page has loaded.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const animation = new window.Image();
     animation.onload = () => setSrc(ANIMATION);

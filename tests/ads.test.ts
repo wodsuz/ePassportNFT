@@ -4,8 +4,7 @@ import { fakeBrowser } from "./browser.ts";
 
 process.env.NEXT_PUBLIC_GOOGLE_ADS_ID = "AW-TEST";
 process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL = "label";
-const { loadGoogleAds, readAdChoice, reportAdConversion, saveAdChoice } =
-  await import("../lib/ads.ts");
+const { loadGoogleAds, reportAdConversion } = await import("../lib/ads.ts");
 
 test("no conversion is sent before the tag is loaded", () => {
   const { window } = fakeBrowser();
@@ -28,13 +27,4 @@ test("the tag is loaded once and receives the conversion", () => {
     "conversion",
     { send_to: "AW-TEST/label" },
   ]);
-});
-
-test("the choice about ad cookies is kept and can be withdrawn", () => {
-  fakeBrowser();
-  assert.equal(readAdChoice(), null);
-  saveAdChoice("declined");
-  assert.equal(readAdChoice(), "declined");
-  saveAdChoice(null);
-  assert.equal(readAdChoice(), null);
 });

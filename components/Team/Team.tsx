@@ -24,8 +24,8 @@ const MemberComponent = ({
           decoding="async"
         />
       </div>
-      <h2 className={styles.Name}>{name}</h2>
-      <h2 className={styles.Position}>{position}</h2>
+      <h3 className={styles.Name}>{name}</h3>
+      <p className={styles.Position}>{position}</p>
     </div>
   );
 };
@@ -34,7 +34,7 @@ const Team = () => {
   return (
     <section className={styles.Section} id="team">
       <Confetti />
-      <h1 className={styles.Title}>Team</h1>
+      <h2 className={styles.Title}>Team</h2>
       <div className={styles.Container}>
         <MemberComponent
           img="/assets/Nfts/bighead-5.svg"

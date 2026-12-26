@@ -36,7 +36,7 @@ const NftItem = ({
       <div className={styles.Details}>
         <div>
           <span>ePassport</span> <br />
-          <h1>#{number} </h1>
+          <p>#{number} </p>
         </div>
         <div>
           <span>Price</span>
@@ -47,7 +47,7 @@ const NftItem = ({
               width={100}
               height={100}
             />
-            <h1>{Number(price).toFixed(1)}</h1>
+            <p>{Number(price).toFixed(1)}</p>
           </div>
         </div>
       </div>

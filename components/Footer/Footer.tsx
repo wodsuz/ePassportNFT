@@ -4,73 +4,40 @@ import styles from "./Footer.module.scss";
 
 import { Logo } from "../Logo";
 import { Banner } from "../Banner";
-import { Opensea, Twitter, Discord } from "../Icons";
+import { CompanyDetails } from "../CompanyDetails";
 import { Newsletter } from "../Newsletter";
 import { PageLinks } from "../PageLinks";
 import { Share } from "../Share";
-import { trackJoinDiscord, trackVisitOpensea } from "../../lib/analytics";
+import { SocialLinks } from "../SocialLinks";
+
+const sections = [
+  { name: "Home", id: "navigation" },
+  { name: "About", id: "about" },
+  { name: "Roadmap", id: "roadmap" },
+  { name: "Showcase", id: "showcase" },
+  { name: "Team", id: "team" },
+  { name: "Faq", id: "faq" },
+];
+
 const Footer = () => {
-  const scrollTo = (id: string) => {
-    let element = document.getElementById(id);
-    element?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-      inline: "nearest",
-    });
-  };
   return (
-    <div className={styles.section}>
+    <footer className={styles.section}>
       <Banner />
       <div className={styles.container}>
         <div className={styles.left}>
           <Logo />
           <div className={styles.iconList}>
-            <Link
-              href="https://opensea.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={trackVisitOpensea}
-            >
-              <Opensea />
-            </Link>
-            <Link
-              href="https://twitter.com/ePassport_nft"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Twitter />
-            </Link>
-            <Link
-              href="https://discord.com/invite/PzhhBBzF"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={trackJoinDiscord}
-            >
-              <Discord />
-            </Link>
+            <SocialLinks />
           </div>
           <Share text="ePassport: your digital passport to the world of unique, mintable NFTs." />
         </div>
-        <div className={styles.menuItems}>
-          <div className={styles.item} onClick={() => scrollTo("navigation")}>
-            Home
-          </div>
-          <div className={styles.item} onClick={() => scrollTo("about")}>
-            About
-          </div>
-          <div className={styles.item} onClick={() => scrollTo("roadmap")}>
-            Roadmap
-          </div>
-          <div className={styles.item} onClick={() => scrollTo("showcase")}>
-            Showcase
-          </div>
-          <div className={styles.item} onClick={() => scrollTo("team")}>
-            Team
-          </div>
-          <div className={styles.item} onClick={() => scrollTo("faq")}>
-            Faq
-          </div>
-        </div>
+        <nav className={styles.menuItems} aria-label="Sections">
+          {sections.map(({ name, id }) => (
+            <a key={id} className={styles.item} href={`#${id}`}>
+              {name}
+            </a>
+          ))}
+        </nav>
       </div>
       <Newsletter />
       <div className={styles.bottom}>
@@ -91,8 +58,9 @@ const Footer = () => {
           </Link>
         </span>
       </div>
+      <CompanyDetails />
       <PageLinks />
-    </div>
+    </footer>
   );
 };
 

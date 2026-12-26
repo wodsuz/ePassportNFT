@@ -3,12 +3,16 @@ import React, { useRef, useEffect } from "react";
 import { Vector } from "../Icons";
 import styles from "./DrawSvg.module.scss";
 import { loadGsap } from "../../lib/loadGsap";
+import { prefersReducedMotion } from "../../lib/motion";
 
 const DrawSvg = () => {
   const ref = useRef(null);
   const ballRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    // Without the animation the whole line is visible from the start.
+    if (prefersReducedMotion()) return;
+
     let element = ref.current;
     let svg: any = document.getElementsByClassName("svg-path")[0];
     const length = svg.getTotalLength();

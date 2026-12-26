@@ -3,6 +3,7 @@ import styles from "./Carousel.module.scss";
 import Image from "next/image";
 
 import { cardStyle, nextCard, swipeStep } from "../../lib/cards";
+import { prefersReducedMotion } from "../../lib/motion";
 import { useInView } from "../../lib/useInView";
 
 const CARD_COUNT = 16;
@@ -22,7 +23,7 @@ const Carousel = () => {
   };
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || prefersReducedMotion()) return;
     const timer = setTimeout(
       () => show(nextCard(active, CARD_COUNT)),
       AUTOPLAY_DELAY

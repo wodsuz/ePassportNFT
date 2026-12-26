@@ -1,0 +1,18 @@
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+  list-style: none;
+  font-size: 0.875em;
+  line-height: 1.75;
+
+  li + li::before {
+    content: "/";
+    margin: 0 0.5rem;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

@@ -4,17 +4,8 @@ import useWindowScroll from "react-use/lib/useWindowScroll";
 import styles from "./ScrollToTop.module.scss";
 
 const ScrollToTop = () => {
-  const ref = useRef<HTMLInputElement>(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const { y } = useWindowScroll();
-
-  const scrollToTop = () => {
-    let element = document.getElementById("navigation");
-    element!.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-      inline: "nearest",
-    });
-  };
 
   useEffect(() => {
     if (y > 200) {
@@ -25,9 +16,14 @@ const ScrollToTop = () => {
   }, [y]);
 
   return (
-    <div className={styles.Up} ref={ref} onClick={scrollToTop}>
+    <a
+      className={styles.Up}
+      ref={ref}
+      href="#navigation"
+      aria-label="Back to top"
+    >
       &#x2191;
-    </div>
+    </a>
   );
 };
 

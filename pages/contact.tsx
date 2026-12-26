@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header, Page } from "../components";
 import { trackJoinDiscord } from "../lib/analytics";
+import { contactEmail } from "../lib/company";
 import { discordUrl, twitterUrl } from "../lib/site";
 
 export default function ContactPage() {
@@ -11,7 +12,7 @@ export default function ContactPage() {
         content="How to reach the ePassport NFT team with a question or a problem."
         path="/contact"
       />
-      <Page title="Contact">
+      <Page title="Contact" path="/contact">
         <p>
           The quickest way to reach us is our{" "}
           <Link
@@ -31,6 +32,20 @@ export default function ContactPage() {
           </Link>
           .
         </p>
+        {contactEmail && (
+          <p>
+            Prefer email? Write to{" "}
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+          </p>
+        )}
+        <h2>What to tell us</h2>
+        <p>
+          Describe what you wanted to do and what happened instead. If it is
+          about a transaction or a passport you own, add the public address of
+          your wallet or the link to the transaction. That is enough for us to
+          look it up.
+        </p>
+        <h2>Stay safe</h2>
         <p>
           We will never ask for the recovery phrase or the private key of your
           wallet. Do not share them with anyone, also not with someone who says

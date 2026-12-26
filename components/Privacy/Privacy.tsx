@@ -1,8 +1,11 @@
 import React from "react";
+import Link from "next/link";
 
+import { needsChoice } from "../AdConsent";
 import { Page } from "../Page";
-import { googleAdsId, saveAdChoice } from "../../lib/ads";
+import { googleAdsId } from "../../lib/ads";
 import { plausibleDomain } from "../../lib/analytics";
+import { saveChoice } from "../../lib/consent";
 import {
   newsletterEnabled,
   newsletterUnsubscribeUrl,
@@ -10,12 +13,12 @@ import {
 
 const Privacy = () => {
   const askAgain = () => {
-    saveAdChoice(null);
+    saveChoice(null);
     window.location.reload();
   };
 
   return (
-    <Page title="Privacy">
+    <Page title="Privacy" path="/privacy">
       <p>
         This site uses a visit counter to count page visits. The counter is
         loaded from ai-project-manager.ongun-demirag.workers.dev and sets no
@@ -30,18 +33,11 @@ const Privacy = () => {
         </p>
       )}
       {googleAdsId && (
-        <>
-          <p>
-            If you allow it, this site loads Google Ads, which sets cookies and
-            tells us which ads led to a click on our Discord invite. Nothing is
-            loaded from Google Ads before you allow it.
-          </p>
-          <p>
-            <button type="button" onClick={askAgain}>
-              Change my choice about ad cookies
-            </button>
-          </p>
-        </>
+        <p>
+          If you allow it, this site loads Google Ads, which sets cookies and
+          tells us which ads led to a click on our Discord invite. Nothing is
+          loaded from Google Ads before you allow it.
+        </p>
       )}
       {newsletterEnabled && (
         <p>
@@ -64,13 +60,32 @@ const Privacy = () => {
       </p>
       <p>
         If you arrive through a link with campaign tags, for example from an ad
-        or a post, those tags are saved in your own browser. So is the fact that
-        you used one of the main buttons. They tell us which campaign led to a
-        sign-up and do not contain your name or address.
+        or a post, those tags are kept while the page is open. So is the fact
+        that you used one of the main buttons. They tell us which campaign led
+        to a sign-up and do not contain your name or address. They are only
+        saved in your own browser if you allow it.
       </p>
+      {needsChoice && (
+        <p>
+          <button type="button" onClick={askAgain}>
+            Change my cookie choice
+          </button>
+        </p>
+      )}
       <p>
         Your browser may send this site a short technical report when a page
         tries to load something our security rules do not list.
+      </p>
+      <p>
+        We link to services of others, such as OpenSea, Discord and X. Once you
+        are there, their own privacy rules apply.
+      </p>
+      <p>
+        Questions about your data? See how to reach us on the{" "}
+        <Link href="/contact">contact page</Link>. The rules for using this site
+        are in the <Link href="/terms">terms of use</Link>, and the{" "}
+        <Link href="/help">help page</Link> answers the first questions about
+        ePassport.
       </p>
     </Page>
   );

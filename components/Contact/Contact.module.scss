@@ -34,6 +34,7 @@
 
 .SubTitle {
   font-size: 2em;
+  font-weight: bold;
   color: #202020;
   [data-theme="dark"] & {
     color: #fff;
@@ -52,7 +53,25 @@
   padding-top: 2rem;
 }
 
+.Text {
+  padding: 2rem 1rem;
+  color: #202020;
+  [data-theme="dark"] & {
+    color: #fff;
+  }
+  text-align: center;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
 .Form {
+  input,
+  textarea,
+  button {
+    font-family: inherit;
+  }
   display: flex;
   justify-content: center;
   align-items: left;
@@ -94,9 +113,6 @@
       border: none;
       border-radius: 5px;
       background-color: #494949;
-      [data-theme="dark"] & {
-        color: #9b9b9b;
-      }
       color: #f3f2f2;
       cursor: pointer;
       font-weight: 500;

@@ -1,5 +1,4 @@
 .Container {
-  cursor: pointer;
   padding: 1rem 0.5rem;
   display: flex;
   flex-direction: column;
@@ -11,7 +10,14 @@
 }
 
 .Title {
+  width: 100%;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 0.875em;
+  text-align: left;
+  cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -19,7 +25,7 @@
 
 .Reveal {
   margin-top: 1rem;
-  color: rgba(32, 32, 32, 0.6);
+  color: rgba(32, 32, 32, 0.8);
   [data-theme="dark"] & {
     color: rgba(255, 255, 255, 0.6);
   }

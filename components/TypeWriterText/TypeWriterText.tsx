@@ -1,12 +1,19 @@
-import React from "react";
-import Typewriter from "typewriter-effect";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import styles from "./TypeWriterText.module.scss";
 
 import { DefaultButton } from "../Buttons";
 import { trackFirstUse } from "../../lib/analytics";
+import { prefersReducedMotion } from "../../lib/motion";
 
 import { Akaya_Telivigala } from "next/font/google";
 const akaya = Akaya_Telivigala({ subsets: ["latin"], weight: ["400"] });
+
+// The first text is already on the page, so the animation can load after it.
+const Typewriter = dynamic(() => import("typewriter-effect"), {
+  ssr: false,
+  loading: () => <span>Digital Identity.</span>,
+});
 
 const changeCursor = (id: string) => {
   if (id === "first") {
@@ -27,37 +34,58 @@ const changeCursor = (id: string) => {
 };
 
 const TypeWriterText = () => {
+  const [typing, setTyping] = useState(false);
+
+  useEffect(() => setTyping(!prefersReducedMotion()), []);
+
   return (
     <>
-      <div className={styles.Title} id="mainTitle">
-        Discover your
-        <div className={akaya.className}>
-          <Typewriter
-            options={{
-              autoStart: true,
-              loop: true,
-            }}
-            onInit={(typewriter) => {
-              typewriter
-                .callFunction(() => changeCursor("first"))
-                .typeString(`<span>Digital Identity.</span>`)
-                .pauseFor(2000)
-                .deleteAll(100)
-                .callFunction(() => changeCursor("second"))
-                .typeString(`<span>Blockchain Passport.</span>`)
-                .pauseFor(2000)
-                .deleteAll(100)
-                .callFunction(() => changeCursor("third"))
-                .typeString(`<span>Collectible Stamps!</span>`)
-                .pauseFor(2000)
-                .deleteAll(100)
-                .callFunction(() => changeCursor("first"))
-                .start();
-            }}
-          />
-        </div>
-      </div>
-      <div className={styles.SubTitle}>Get your virtual NFT passport.</div>
+      <h1 className={styles.Heading}>
+        <span className={`${styles.Title} ${styles.firstCursor}`} id="mainTitle">
+          Discover your{" "}
+          {typing ? (
+            <>
+              {/* Screen readers get a text that does not keep changing. */}
+              <span className={styles.ReadAloud}>Digital Identity.</span>
+              <span
+                className={`${styles.Typed} ${akaya.className}`}
+                aria-hidden="true"
+              >
+                <Typewriter
+                  component="span"
+                  options={{
+                    autoStart: true,
+                    loop: true,
+                  }}
+                  onInit={(typewriter) => {
+                    typewriter
+                      .callFunction(() => changeCursor("first"))
+                      // Already on the page, so it is not typed out again.
+                      .pasteString(`<span>Digital Identity.</span>`, null)
+                      .pauseFor(2000)
+                      .deleteAll(100)
+                      .callFunction(() => changeCursor("second"))
+                      .typeString(`<span>Blockchain Passport.</span>`)
+                      .pauseFor(2000)
+                      .deleteAll(100)
+                      .callFunction(() => changeCursor("third"))
+                      .typeString(`<span>Collectible Stamps!</span>`)
+                      .pauseFor(2000)
+                      .deleteAll(100)
+                      .callFunction(() => changeCursor("first"))
+                      .start();
+                  }}
+                />
+              </span>
+            </>
+          ) : (
+            <span className={`${styles.Typed} ${akaya.className}`}>
+              Digital Identity.
+            </span>
+          )}
+        </span>{" "}
+        <span className={styles.SubTitle}>Get your virtual NFT passport.</span>
+      </h1>
       <div className={styles.ButtonContainer}>
         <DefaultButton text="Explore" link="#about" onClick={trackFirstUse} />
       </div>

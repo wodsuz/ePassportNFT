@@ -3,10 +3,13 @@ import React, { useEffect, useRef } from "react";
 import styles from "./Faq.module.scss";
 import { Accordion } from "../Accordion";
 import { loadGsap } from "../../lib/loadGsap";
+import { prefersReducedMotion } from "../../lib/motion";
 
 const Faq = () => {
   const ref = useRef(null);
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     let element = ref.current;
     let left = false;
     let t1: gsap.core.Timeline | undefined;
@@ -33,7 +36,7 @@ const Faq = () => {
 
   return (
     <section className={styles.Section} ref={ref} id="faq">
-      <h1 className={styles.Title}>FAQ</h1>
+      <h2 className={styles.Title}>FAQ</h2>
       <div className={styles.Container}>
         <div className={styles.Box}>
           <Accordion title="How can I mint ePassport?">

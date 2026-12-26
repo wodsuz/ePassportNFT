@@ -28,6 +28,31 @@
   }
 }
 
+.menuButton {
+  display: none;
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 51;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  @media (max-width: 66em) {
+    display: block;
+  }
+  /* In the middle it would lie on top of the logo. */
+  @media (max-width: 48em) {
+    left: auto;
+    right: 5%;
+    transform: none;
+  }
+}
+
 .hamburgerMenuAfter {
   width: 2rem;
   height: 2px;
@@ -36,7 +61,7 @@
     background-color: #fff;
   }
   position: absolute;
-  top: 2rem;
+  top: calc(50% - 1px);
   left: 50%;
   transform: translateX(-50%) rotate(90deg);
 
@@ -85,7 +110,7 @@
     background-color: #fff;
   }
   position: absolute;
-  top: 2rem;
+  top: calc(50% - 1px);
   left: 50%;
   transform: translateX(-50%) rotate(0);
 
@@ -144,20 +169,28 @@
 
     height: calc(100vh - 5rem);
     z-index: 50;
-    background-color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(255, 255, 255, 0.95);
     [data-theme="dark"] & {
-      background-color: rgba(32, 32, 32, 0.85);
+      background-color: rgba(32, 32, 32, 0.95);
     }
-    filter: blur(4px);
+    backdrop-filter: blur(4px);
 
-    transform: translateY(1000%);
-    transform: active translateY(0);
+    /* Hidden, so that the keyboard skips the closed menu. */
+    visibility: hidden;
+    transform: translateY(100%);
 
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, visibility 0.3s;
     flex-direction: column;
     justify-content: center;
 
     touch-action: none;
+  }
+}
+
+.open {
+  @media (max-width: 66em) {
+    visibility: visible;
+    transform: none;
   }
 }
 
@@ -167,7 +200,13 @@
   [data-theme="dark"] & {
     color: #fff;
   }
-  cursor: pointer;
+
+  a {
+    display: block;
+    @media (max-width: 66em) {
+      padding: 0.5rem 1rem;
+    }
+  }
 
   &::after {
     content: "";
@@ -185,7 +224,7 @@
     width: 100%;
   }
   @media (max-width: 66em) {
-    margin: 1rem 0;
+    margin: 0.5rem 0;
     &::after {
       display: none;
     }

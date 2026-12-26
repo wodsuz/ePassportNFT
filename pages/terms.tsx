@@ -9,7 +9,7 @@ export default function TermsPage() {
         content="The terms that apply when you use the ePassport NFT website."
         path="/terms"
       />
-      <Page title="Terms of use">
+      <Page title="Terms of use" path="/terms">
         <p>
           These terms apply when you use this website. If you do not agree with
           them, please do not use it.

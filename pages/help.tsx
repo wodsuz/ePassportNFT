@@ -12,7 +12,7 @@ export default function HelpPage() {
         path="/help"
       />
       <StructuredData data={helpData(helpQuestions)} />
-      <Page title="Help">
+      <Page title="Help" path="/help">
         {helpQuestions.map(({ question, answer }) => (
           <div key={question}>
             <h2>{question}</h2>

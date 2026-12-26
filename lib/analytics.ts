@@ -1,6 +1,6 @@
 import { reportAdConversion } from "./ads.ts";
 import { readCampaign } from "./campaign.ts";
-import { readStorage, writeStorage } from "./storage.ts";
+import { readTracking, writeTracking } from "./consent.ts";
 
 declare global {
   interface Window {
@@ -31,8 +31,8 @@ export const trackSignUp = () => trackEvent("Sign Up");
 
 /** A visitor presses one of the main buttons for the first time. */
 export const trackFirstUse = () => {
-  if (readStorage(FIRST_USE_KEY)) return;
-  writeStorage(FIRST_USE_KEY, "yes");
+  if (readTracking(FIRST_USE_KEY)) return;
+  writeTracking(FIRST_USE_KEY, "yes");
   trackEvent("First Use");
 };
 

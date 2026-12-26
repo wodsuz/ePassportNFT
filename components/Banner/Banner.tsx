@@ -41,9 +41,9 @@ const Banner = () => {
           alt="Banner sixth ePassport Image"
         />
       </div>
-      <h1 className={styles.Title}>
+      <h2 className={styles.Title}>
         Mint Your Virtual <br /> ePassport{" "}
-      </h1>
+      </h2>
       <div className={styles.BtnContainer}>
         <button type="button" className={styles.JoinNow}>
           Join Now

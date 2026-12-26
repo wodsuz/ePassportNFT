@@ -1,3 +1,26 @@
+.Heading {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-size: 1em;
+}
+
+.Typed {
+  display: block;
+  /* A second line would push the rest of the page down and up again. */
+  @media (min-width: 24em) {
+    white-space: nowrap;
+  }
+}
+
+.ReadAloud {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .Title {
   font-size: 3em;
   text-transform: capitalize;
@@ -34,7 +57,7 @@
 .SubTitle {
   font-size: 1.25em;
   text-transform: capitalize;
-  color: rgba(32, 32, 32, 0.6);
+  color: rgba(32, 32, 32, 0.8);
   [data-theme="dark"] & {
     color: rgba(255, 255, 255, 0.6);
   }

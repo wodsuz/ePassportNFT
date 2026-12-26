@@ -3,6 +3,7 @@ import styles from "./Roadmap.module.scss";
 
 import { DrawSvg } from "../DrawSvg";
 import { loadGsap } from "../../lib/loadGsap";
+import { prefersReducedMotion } from "../../lib/motion";
 
 const RoadMapItem = ({
   title,
@@ -36,6 +37,8 @@ const Roadmap = () => {
   };
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     let left = false;
     loadGsap().then((gsap) => {
       if (left) return;
@@ -67,7 +70,7 @@ const Roadmap = () => {
 
   return (
     <section className={styles.Section} id="roadmap">
-      <h1 className={styles.Title}>Roadmap</h1>
+      <h2 className={styles.Title}>Roadmap</h2>
       <div className={styles.Container}>
         <div className={styles.SvgContainer}>
           <DrawSvg />

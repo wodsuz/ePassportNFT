@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import styles from "./Newsletter.module.scss";
 
@@ -14,8 +14,6 @@ import {
 const Newsletter = () => {
   const [campaign, setCampaign] = useState<Campaign>({});
 
-  useEffect(() => setCampaign(readCampaign()), []);
-
   if (!newsletterEnabled) return null;
   return (
     <form
@@ -23,8 +21,14 @@ const Newsletter = () => {
       action={newsletterFormUrl}
       method="post"
       target="_blank"
+      onFocus={() => setCampaign(readCampaign())}
       onSubmit={trackSignUp}
     >
+      <p>
+        <strong>Not ready to join yet?</strong> Leave your email and hear about
+        the next steps on our roadmap, such as the minting stage, without
+        checking back yourself.
+      </p>
       <label htmlFor="newsletter-email">Get ePassport news by email</label>
       <div className={styles.row}>
         <input

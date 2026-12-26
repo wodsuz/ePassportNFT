@@ -1,45 +1,29 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
-import Link from "next/link";
 
 import styles from "./Navigation.module.scss";
 
 import { Logo } from "../Logo";
 import { DefaultButton, ThemeButton } from "../Buttons";
-import { Opensea, Twitter, Discord, LinkedIn } from "../Icons";
-import {
-  trackFirstUse,
-  trackJoinDiscord,
-  trackVisitOpensea,
-} from "../../lib/analytics";
+import { SocialLinks } from "../SocialLinks";
+import { trackFirstUse } from "../../lib/analytics";
+
+const sections = [
+  { name: "Home", id: "navigation" },
+  { name: "About", id: "about" },
+  { name: "Roadmap", id: "roadmap" },
+  { name: "Showcase", id: "showcase" },
+  { name: "Team", id: "team" },
+  { name: "Faq", id: "faq" },
+  { name: "Contact", id: "contact" },
+  { name: "Whitepaper", id: "contact" },
+];
 
 const Navigation = () => {
-  const [click, setClick] = useState(false);
+  const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
-
-  const scrollTo = (id: string) => {
-    let element = document.getElementById(id);
-    element?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-      inline: "nearest",
-    });
-    setClick(!click);
-  };
-
-  const hamburgerMenu = () => {
-    const navMenu = document.querySelector("#navMenu");
-    if (navMenu?.attributes[1].value === styles.hamburgerMenuAfter) {
-      document
-        .querySelector("#navMenu")!
-        .setAttribute("class", styles.hamburgerMenu);
-    } else {
-      document
-        .querySelector("#navMenu")!
-        .setAttribute("class", styles.hamburgerMenuAfter);
-    }
-  };
 
   useEffect(() => {
     setMounted(true);
@@ -47,70 +31,53 @@ const Navigation = () => {
 
   return (
     <section className={styles.section} id="navigation">
-      <section className={styles.navbar}>
+      <nav
+        className={styles.navbar}
+        aria-label="Main"
+        onKeyDown={(e) => {
+          if (e.key !== "Escape" || !open) return;
+          setOpen(false);
+          menuButton.current?.focus();
+        }}
+        onBlur={(e) => {
+          // The open menu covers the page, so it closes when focus moves on.
+          const next = e.relatedTarget;
+          if (next && !e.currentTarget.contains(next)) setOpen(false);
+        }}
+      >
         <Logo />
-        <span
-          id="navMenu"
-          className={styles.hamburgerMenu}
-          onClick={() => hamburgerMenu()}
+        <button
+          type="button"
+          ref={menuButton}
+          className={styles.menuButton}
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
         >
-          &nbsp;
-        </span>
-        <ul className={styles.menu}>
-          <li
-            className={styles.menuItem}
-            onClick={() => scrollTo("navigation")}
-          >
-            Home
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("about")}>
-            About
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("roadmap")}>
-            Roadmap
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("showcase")}>
-            Showcase
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("team")}>
-            Team
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("faq")}>
-            Faq
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("contact")}>
-            Contact
-          </li>
-          <li className={styles.menuItem} onClick={() => scrollTo("contact")}>
-            Whitepaper
-          </li>
+          <span
+            className={open ? styles.hamburgerMenuAfter : styles.hamburgerMenu}
+          />
+        </button>
+        <ul
+          id="menu"
+          className={open ? `${styles.menu} ${styles.open}` : styles.menu}
+        >
+          {sections.map(({ name, id }) => (
+            <li key={name} className={styles.menuItem}>
+              <a href={`#${id}`} onClick={() => setOpen(false)}>
+                {name}
+              </a>
+            </li>
+          ))}
           <li>
-            <ThemeButton resolvedTheme={mounted ? resolvedTheme : undefined} setTheme={setTheme} />
+            <ThemeButton
+              resolvedTheme={mounted ? resolvedTheme : undefined}
+              setTheme={setTheme}
+            />
           </li>
           <li className={styles.iconList}>
-            <Link
-              href="https://opensea.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={trackVisitOpensea}
-            >
-              <Opensea />
-            </Link>
-            <Link
-              href="https://twitter.com/ePassport_nft"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Twitter />
-            </Link>
-            <Link
-              href="https://discord.com/invite/PzhhBBzF"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={trackJoinDiscord}
-            >
-              <Discord />
-            </Link>
+            <SocialLinks />
           </li>
           <li className={styles.mobile}>
             <DefaultButton
@@ -128,7 +95,7 @@ const Navigation = () => {
             onClick={trackFirstUse}
           />
         </div>
-      </section>
+      </nav>
     </section>
   );
 };

@@ -1,6 +1,12 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
-import { Header, Page, Share, StructuredData } from "../../components";
+import {
+  Header,
+  Newsletter,
+  Page,
+  Share,
+  StructuredData,
+} from "../../components";
 import { resources, type Resource } from "../../lib/resources";
 import { resourceData } from "../../lib/structuredData";
 
@@ -17,15 +23,20 @@ export const getStaticProps: GetStaticProps<{ resource: Resource }> = ({
 };
 
 export default function ResourcePage({ resource }: { resource: Resource }) {
+  const path = `/resources/${resource.slug}`;
   return (
     <>
       <Header
         title={`${resource.title} | ePassport NFT`}
         content={resource.description}
-        path={`/resources/${resource.slug}`}
+        path={path}
       />
       <StructuredData data={resourceData(resource)} />
-      <Page title={resource.title}>
+      <Page
+        title={resource.title}
+        path={path}
+        parents={[{ name: "Resources", path: "/resources" }]}
+      >
         {resource.sections.map(({ heading, text }) => (
           <div key={heading}>
             <h2>{heading}</h2>
@@ -33,6 +44,7 @@ export default function ResourcePage({ resource }: { resource: Resource }) {
           </div>
         ))}
         <Share text={resource.title} />
+        <Newsletter />
         <p>
           <Link href="/resources">More resources</Link>
         </p>
