@@ -13,7 +13,13 @@ export default function HowToListPage() {
         )}
         path="/how-to"
       />
-      <Page title={t("How to")} path="/how-to">
+      <Page
+        title={t("How to")}
+        path="/how-to"
+        answer={t(
+          "To send or sell an NFT you need the wallet that holds it and some ether for the network fee. A confirmed transaction cannot be reversed, so check the address and the amount first."
+        )}
+      >
         <p>
           {t(
             "Do you want to do something with an NFT, or with the memories of your trips? Choose what you want to do. Each page gives the steps, the costs and the mistakes to avoid."

@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import styles from "./Newsletter.module.scss";
 
 import { trackSignUp } from "../../lib/analytics";
 import { readCampaign, type Campaign } from "../../lib/campaign";
 import {
+  consentRecord,
   newsletterEmailField,
   newsletterEnabled,
   newsletterFormUrl,
@@ -14,9 +16,20 @@ import { useText } from "../../lib/useText";
 
 const Newsletter = () => {
   const { t, link } = useText();
+  const { asPath } = useRouter();
   const [campaign, setCampaign] = useState<Campaign>({});
 
   if (!newsletterEnabled) return null;
+  // The same words as next to the checkbox below.
+  const consent = consentRecord(
+    [
+      t("I agree to receive ePassport news by email. I can"),
+      t("unsubscribe"),
+      t("at any time. See"),
+      t("Privacy"),
+    ],
+    asPath
+  );
   return (
     <form
       className={styles.form}
@@ -61,8 +74,8 @@ const Newsletter = () => {
           <Link href={link("/privacy")}>{t("Privacy")}</Link>.
         </span>
       </label>
-      {Object.entries(campaign).map(([tag, value]) => (
-        <input key={tag} type="hidden" name={tag} value={value} />
+      {Object.entries({ ...consent, ...campaign }).map(([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
       ))}
     </form>
   );

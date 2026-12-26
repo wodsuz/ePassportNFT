@@ -145,6 +145,22 @@ export const turkish = {
   "More resources": "Diğer kaynaklar",
   "More how-to pages": "Diğer nasıl yapılır sayfaları",
   "One of the ePassport designs": "ePassport tasarımlarından biri",
+  "Complete guide": "Eksiksiz rehber",
+  "Read the complete guide to NFT passports":
+    "NFT pasaportları hakkındaki eksiksiz rehberi okuyun",
+  "On this page": "Bu sayfada",
+
+  // Short answers at the top of a page
+  "ePassport is a collection of digital passports as NFTs on Ethereum. Minting is not open yet.":
+    "ePassport, Ethereum üzerinde NFT olarak sunulan bir dijital pasaport koleksiyonudur. Mint henüz açılmadı.",
+  "ePassport is a collection of digital passports as NFTs on Ethereum. You cannot mint one yet. To own one later, you need an Ethereum wallet with enough ether for the price and the network fee.":
+    "ePassport, Ethereum üzerinde NFT olarak sunulan bir dijital pasaport koleksiyonudur. Henüz mint edemezsiniz. İleride bir tane edinmek için, fiyatı ve ağ ücretini karşılayacak kadar ether bulunan bir Ethereum cüzdanı gerekir.",
+  "To send or sell an NFT you need the wallet that holds it and some ether for the network fee. A confirmed transaction cannot be reversed, so check the address and the amount first.":
+    "Bir NFT'yi göndermek veya satmak için onu tutan cüzdana ve ağ ücreti için biraz ether'e ihtiyacınız var. Onaylanmış bir işlem geri alınamaz; bu yüzden önce adresi ve tutarı kontrol edin.",
+  "An NFT passport is a digital collectible with one owner. It costs its price plus a network fee, and it stays safe as long as nobody else knows the recovery phrase of your wallet and you check what you sign.":
+    "NFT pasaport, tek sahibi olan dijital bir koleksiyon parçasıdır. Maliyeti, fiyatı ile ağ ücretinin toplamıdır. Cüzdanınızın kurtarma ifadesini başka kimse bilmediği ve neyi imzaladığınıza baktığınız sürece güvendedir.",
+  "An NFT costs its price plus the network fee. To get your ether back, divide that total by the part of the sale price you keep after the fees. With 7.5% in fees, you must sell for about 8.1% more than your total cost.":
+    "Bir NFT'nin maliyeti, fiyatı ile ağ ücretinin toplamıdır. Ether'inizi geri almak için bu toplamı, ücretlerden sonra satış fiyatından size kalan orana bölün. Ücretler %7,5 ise toplam maliyetinizden yaklaşık %8,1 fazlasına satmanız gerekir.",
 
   "Terms of use": "Kullanım koşulları",
   "Press kit": "Basın kiti",
@@ -164,6 +180,31 @@ export const turkish = {
     "Hangi aşamada olduğumuzu Discord'da bize sorun, ekiple ve diğer üyelerle konuşun.",
   "No thanks": "Hayır, teşekkürler",
   Offer: "Öneri",
+
+  // Glossary
+  Glossary: "Sözlük",
+  "NFT glossary | ePassport NFT": "NFT sözlüğü | ePassport NFT",
+  "The words of the NFT world on short pages: gas fee, gwei, minting, wallet, recovery phrase, ERC-721, IPFS and more, in plain language.":
+    "NFT dünyasının kelimeleri kısa sayfalarda: gas ücreti, gwei, mint, cüzdan, kurtarma ifadesi, ERC-721, IPFS ve daha fazlası, sade bir dille.",
+  "An NFT is a token that exists only once. It is made by minting, recorded on a blockchain and held in a wallet. The fee for each transaction is called gas.":
+    "NFT, yalnızca bir tane bulunan bir token'dır. Mint edilerek oluşturulur, blokzincire kaydedilir ve bir cüzdanda tutulur. Her işlemin ücretine gas denir.",
+  "Every word below has its own short page with an explanation and what to watch out for.":
+    "Aşağıdaki her kelimenin, açıklamasını ve dikkat edilecekleri bulacağınız kısa bir sayfası vardır.",
+  "More words in the glossary": "Sözlükteki diğer kelimeler",
+
+  // Checklist
+  "NFT checklist": "NFT kontrol listesi",
+  "Free NFT checklist and cost log | ePassport NFT":
+    "Ücretsiz NFT kontrol listesi ve maliyet kaydı | ePassport NFT",
+  "Free NFT checklist to print or download, and a cost log for your spreadsheet. Check the seller, the contract and the fees before you buy.":
+    "Yazdırabileceğiniz veya indirebileceğiniz ücretsiz NFT kontrol listesi ve maliyet tablosu. Almadan önce satıcıyı, sözleşmeyi ve ücretleri kontrol edin.",
+  "Before you buy an NFT, check the website, the contract address, the real sales, the total cost with fees and what you sign. This free list takes you through it in five steps.":
+    "Bir NFT almadan önce web sitesini, sözleşme adresini, gerçek satışları, ücretlerle birlikte toplam maliyeti ve neyi imzaladığınızı kontrol edin. Bu ücretsiz liste size beş adımda yol gösterir.",
+  "Tick the boxes here, print the list, or keep the file. The cost log opens in any spreadsheet and has a column for everything you want to look up later. No account or email address is needed, and nothing you tick is sent or saved.":
+    "Kutuları burada işaretleyin, listeyi yazdırın veya dosyayı saklayın. Maliyet kaydı her tablo programında açılır ve sonradan bakmak isteyeceğiniz her şey için bir sütunu vardır. Hesap veya e-posta adresi gerekmez; işaretledikleriniz gönderilmez ve kaydedilmez.",
+  "Print or save as PDF": "Yazdır veya PDF olarak kaydet",
+  "Download the checklist (TXT)": "Kontrol listesini indir (TXT)",
+  "Download the cost log (CSV)": "Maliyet kaydını indir (CSV)",
 
   // NFT cost calculator
   "NFT cost calculator": "NFT maliyet hesaplayıcı",

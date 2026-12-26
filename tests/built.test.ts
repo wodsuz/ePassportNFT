@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { feed, feedPath } from "../lib/feed.ts";
 import { guides, sections } from "../lib/guides.ts";
 import { languages, localPath } from "../lib/language.ts";
-import { siteUrl } from "../lib/site.ts";
+import { completeGuidePath, siteUrl } from "../lib/site.ts";
 
 // Checks the pages as visitors get them, so it needs "npm run build" first.
 const out = new URL("../out/", import.meta.url);
@@ -24,6 +24,45 @@ test("every page has one main heading", { skip }, () => {
   checkPages((html, page) =>
     assert.equal(html.match(/<h1[\s>]/g)?.length, 1, page)
   );
+});
+
+test("every guide starts with a short answer that can be quoted", { skip }, () => {
+  for (const language of languages) {
+    for (const section of sections) {
+      for (const { slug, answer } of guides[language][section]) {
+        const path = localPath(`/${section}/${slug}`, language).slice(1);
+        assert.ok(answer.length >= 60 && answer.length <= 320, `${path}: ${answer.length}`);
+        const html = readFileSync(new URL(`${path}.html`, out), "utf8");
+        const first = html
+          .slice(html.indexOf("</h1>"))
+          .match(/<p[^>]*>(.*?)<\/p>/s)![1]
+          .replaceAll("&#x27;", "'");
+        assert.equal(first, answer, path);
+      }
+    }
+  }
+});
+
+test("every page links to the complete guide", { skip }, () => {
+  checkPages((html, page) => {
+    const path = localPath(completeGuidePath, page.startsWith("tr") ? "tr" : "en");
+    assert.ok(html.includes(`href="${path}"`), page);
+  });
+});
+
+test("every link inside the site leads to something", { skip }, () => {
+  checkPages((html, page) => {
+    for (const [, path] of html.matchAll(/<a [^>]*?href="(\/[^"#?]*)/g)) {
+      const file = decodeURI(path.slice(1)) || "index";
+      assert.ok(
+        pages.includes(`${file}.html`) || existsSync(new URL(file, out)),
+        `${page}: ${path}`
+      );
+    }
+    for (const [, id] of html.matchAll(/<a [^>]*?href="#([^"]+)"/g)) {
+      assert.ok(html.includes(` id="${id}"`), `${page}: #${id}`);
+    }
+  });
 });
 
 test("every description has 50 to 170 characters", { skip }, () => {

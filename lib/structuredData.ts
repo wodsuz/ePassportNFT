@@ -8,6 +8,9 @@ const organization = {
   "@id": absoluteUrl("/#organization"),
   name: siteName,
   url: absoluteUrl("/"),
+  // The same words as on our profiles, see docs/marketing/ai_facts.md.
+  description:
+    "ePassport is a collection of digital passports as NFTs on Ethereum.",
   sameAs: [twitterUrl, discordUrl],
 };
 
@@ -75,13 +78,14 @@ export const helpData = (
 });
 
 export const resourceData = (
-  { title, description, published }: Resource,
+  { title, answer, description, published }: Resource,
   path: string
 ) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
   description,
+  abstract: answer,
   datePublished: published,
   inLanguage: pathLanguage(path),
   url: absoluteUrl(path),

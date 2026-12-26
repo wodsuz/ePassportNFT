@@ -13,6 +13,7 @@ export { ScrollToTop } from "./ScrollToTop";
 export { Privacy, TurkishPrivacy } from "./Privacy";
 export { Page } from "./Page";
 export { ErrorPage } from "./ErrorPage";
+export { Checklist } from "./Checklist";
 export { CostCalculator } from "./CostCalculator";
 export { Guide, GuideList } from "./Guide";
 export { PressPictures } from "./PressPictures";

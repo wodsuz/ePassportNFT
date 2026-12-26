@@ -5,6 +5,8 @@ export const howTo: Resource[] = [
   {
     slug: "give-an-nft-as-a-gift",
     title: "How to give an NFT as a gift",
+    answer:
+      "Ask your friend for the public address of their wallet, choose send or transfer in your own wallet, and compare the address before you confirm. You pay the network fee. Receiving is free.",
     description:
       "Send an NFT to a friend: what they need first, how the transfer works, who pays the fee and which mistakes cannot be undone.",
     published: "2026-12-26",
@@ -35,6 +37,8 @@ export const howTo: Resource[] = [
   {
     slug: "sell-an-nft",
     title: "How to sell an NFT",
+    answer:
+      "Connect your wallet to a marketplace that supports the collection, set a price and confirm the listing. When someone buys, the marketplace fee and the royalty come off and the rest arrives in your wallet.",
     description:
       "From choosing a price to getting paid: how to list an NFT on a marketplace, which fees come off, and what to check before you sign.",
     published: "2026-12-26",
@@ -65,6 +69,8 @@ export const howTo: Resource[] = [
   {
     slug: "find-your-nft-in-your-wallet",
     title: "Why your NFT does not show in your wallet",
+    answer:
+      "The NFT is recorded on the blockchain, so it is probably not lost. Usually the transaction is still pending, another account or network is open in the app, or the wallet needs you to import the NFT by hand.",
     description:
       "You own an NFT but cannot see it? Check the transaction, the network and the wallet, and add the NFT by hand if you need to.",
     published: "2026-12-26",
@@ -99,6 +105,8 @@ export const howTo: Resource[] = [
   {
     slug: "check-an-nft-before-you-buy",
     title: "How to check an NFT before you buy it",
+    answer:
+      "Compare the contract address with the one on the official website of the project. Then look at the sales history, where the files are stored, the total cost with fees, and what exists today instead of what is promised.",
     description:
       "Five checks that take a few minutes: the contract, the seller, the files, the fees and the promises behind an NFT collection.",
     published: "2026-12-26",
@@ -123,12 +131,18 @@ export const howTo: Resource[] = [
       {
         heading: "What is promised, and what exists today?",
         text: "Separate what you get now from what is planned. A roadmap is a plan. This is also true for ePassport: minting and stamps are stages on our roadmap that are not open yet. Buy for what is there, and only with money you can afford to lose.",
+        link: {
+          path: "/nft-checklist",
+          text: "Print or download these checks as a free list",
+        },
       },
     ],
   },
   {
     slug: "collect-digital-travel-stamps",
     title: "How to collect digital travel stamps",
+    answer:
+      "Today you can keep a travel book with souvenir stamps, a map, or one photo and one line of text for each trip. Stamps on an ePassport are a later stage on our roadmap. They are not open yet and have no date.",
     description:
       "Paper passport stamps are getting rare. See which ways there are to keep a record of your trips, and what ePassport plans to add.",
     published: "2026-12-26",

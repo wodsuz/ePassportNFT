@@ -138,6 +138,14 @@ html {
   }
 }
 
+@media print {
+  nav,
+  [role="region"],
+  [data-screen-only] {
+    display: none !important;
+  }
+}
+
 :focus-visible {
   outline: 3px solid $color-primary;
   outline-offset: 3px;

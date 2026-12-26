@@ -14,9 +14,12 @@ const Page = ({
   title,
   path,
   parents = [],
+  answer,
   children,
 }: {
   title: string;
+  /** Short, exact answer at the top, which others can quote. */
+  answer?: string;
   /**
    * Address of the English version. Left out for error pages, which have no
    * address of their own.
@@ -37,7 +40,10 @@ const Page = ({
       <Logo />
       {path && <Breadcrumbs trail={trail} />}
       <h1 className={styles.title}>{title}</h1>
-      <div className={styles.container}>{children}</div>
+      <div className={styles.container}>
+        {answer && <p className={styles.answer}>{answer}</p>}
+        {children}
+      </div>
       <div className={styles.social}>
         <SocialLinks />
       </div>

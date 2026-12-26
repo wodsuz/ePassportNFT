@@ -1,18 +1,32 @@
+import { completeGuide } from "./completeGuide.ts";
+
 export type Resource = {
   slug: string;
   title: string;
+  /** Answers the title in a few sentences that make sense when quoted alone. */
+  answer: string;
   description: string;
   /** Day the page came online, as year-month-day. */
   published: string;
   /** Number of the passport design shown on the page. */
   design?: number;
-  sections: { heading: string; text: string }[];
+  sections: {
+    heading: string;
+    text: string;
+    /** List below the text. */
+    points?: string[];
+    /** Page with more about this part, as the address of the English version. */
+    link?: { path: string; text: string };
+  }[];
 };
 
 export const resources: Resource[] = [
+  completeGuide,
   {
     slug: "what-is-an-nft-passport",
     title: "What is an NFT passport?",
+    answer:
+      "An NFT passport is a digital collectible with the design of a passport. It is a token on a blockchain with one owner, and anyone can check who holds it. It is not a travel document.",
     description:
       "What an NFT passport is, what you own when you have one, and what it is not.",
     published: "2026-12-25",
@@ -34,6 +48,8 @@ export const resources: Resource[] = [
   {
     slug: "what-does-an-nft-cost",
     title: "What does an NFT really cost?",
+    answer:
+      "An NFT costs its price plus the network fee. When you sell it, a marketplace fee and a royalty can come off the sale price. Your wallet shows the full amount before you confirm.",
     description:
       "The price, the network fee and the marketplace fee: what you pay when you mint, buy or sell an NFT.",
     published: "2026-12-25",
@@ -59,6 +75,8 @@ export const resources: Resource[] = [
   {
     slug: "keep-your-wallet-safe",
     title: "How do I keep my NFT wallet safe?",
+    answer:
+      "Never share your recovery phrase, check the address of a website before you connect your wallet, and reject every request you do not understand. Keep the items that matter to you in a separate wallet.",
     description:
       "Simple habits that protect your wallet and your NFTs against the most common scams.",
     published: "2026-12-25",

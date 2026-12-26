@@ -31,7 +31,7 @@ Not their profession, but what they want to get done:
 | Problem | What we can honestly say today |
 | --- | --- |
 | Borders stamp passports less, so there is nothing left to look at | Stamps are a later stage on our roadmap. There is no date. |
-| NFTs feel complicated and risky | Three guides, five how-to pages and a help page in plain words |
+| NFTs feel complicated and risky | A complete guide, how-to pages, a glossary and a help page in plain words |
 | They cannot tell what an NFT will cost in the end | A free cost calculator, no account needed |
 | They fear scams | A guide to wallet safety, and we never ask for a recovery phrase |
 

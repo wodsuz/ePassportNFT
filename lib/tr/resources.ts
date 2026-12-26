@@ -1,10 +1,14 @@
 import type { Resource } from "../resources.ts";
+import { completeGuide } from "./completeGuide.ts";
 
 /** Turkish version of lib/resources.ts, with the same addresses. */
 export const resources: Resource[] = [
+  completeGuide,
   {
     slug: "what-is-an-nft-passport",
     title: "NFT pasaport nedir?",
+    answer:
+      "NFT pasaport, pasaport görünümünde tasarlanmış dijital bir koleksiyon parçasıdır. Blokzincirde tek sahibi olan bir token'dır ve kimin elinde olduğunu herkes kontrol edebilir. Seyahat belgesi değildir.",
     description:
       "NFT pasaport nedir, sahip olduğunuzda elinizde ne olur ve ne değildir?",
     published: "2026-12-26",
@@ -26,6 +30,8 @@ export const resources: Resource[] = [
   {
     slug: "what-does-an-nft-cost",
     title: "Bir NFT gerçekte ne kadar tutar?",
+    answer:
+      "Bir NFT'nin maliyeti, fiyatı ile ağ ücretinin toplamıdır. Sattığınızda satış fiyatından pazar yeri ücreti ve telif payı düşülebilir. Cüzdanınız siz onaylamadan önce toplam tutarı gösterir.",
     description:
       "Fiyat, ağ ücreti ve pazar yeri ücreti: NFT mint ederken, alırken veya satarken ne ödersiniz?",
     published: "2026-12-26",
@@ -51,6 +57,8 @@ export const resources: Resource[] = [
   {
     slug: "keep-your-wallet-safe",
     title: "NFT cüzdanımı nasıl güvende tutarım?",
+    answer:
+      "Kurtarma ifadenizi asla paylaşmayın, cüzdanınızı bağlamadan önce web sitesinin adresini kontrol edin ve anlamadığınız her isteği reddedin. Sizin için önemli parçaları ayrı bir cüzdanda tutun.",
     description:
       "Cüzdanınızı ve NFT'lerinizi en yaygın dolandırıcılıklara karşı koruyan basit alışkanlıklar.",
     published: "2026-12-26",

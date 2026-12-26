@@ -1,7 +1,14 @@
 // Runs by itself after "npm run build" and adds the files that are made from the
-// texts of the site: a sharing picture for every page, and the feeds.
+// texts of the site: a sharing picture for every page, the feeds and the files
+// people can download.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { ImageResponse } from "next/og.js";
+import {
+  checklistPath,
+  checklistText,
+  costLog,
+  costLogPath,
+} from "../lib/checklist.ts";
 import { feed, feedPath } from "../lib/feed.ts";
 import { languages } from "../lib/language.ts";
 import { pictures } from "../lib/pictures.ts";
@@ -68,6 +75,15 @@ for (const { name, title } of pictures) {
 
 for (const language of languages) {
   writeFileSync(new URL(`out${feedPath(language)}`, root), feed(language));
+
+  const checklist = new URL(`out${checklistPath(language)}`, root);
+  mkdirSync(new URL("./", checklist), { recursive: true });
+  writeFileSync(checklist, checklistText(language));
+  writeFileSync(new URL(`out${costLogPath(language)}`, root), costLog(language));
 }
 
-console.log(`Added ${pictures.length} sharing pictures and ${languages.length} feeds.`);
+console.log(
+  `Added ${pictures.length} sharing pictures, ${languages.length} feeds and ${
+    languages.length * 2
+  } downloads.`
+);

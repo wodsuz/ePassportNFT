@@ -17,7 +17,13 @@ export default function HelpPage() {
         path="/help"
       />
       <StructuredData data={helpData(questions)} />
-      <Page title={t("Help")} path="/help">
+      <Page
+        title={t("Help")}
+        path="/help"
+        answer={t(
+          "ePassport is a collection of digital passports as NFTs on Ethereum. You cannot mint one yet. To own one later, you need an Ethereum wallet with enough ether for the price and the network fee."
+        )}
+      >
         {questions.map(({ question, answer }) => (
           <div key={question}>
             <h2>{question}</h2>

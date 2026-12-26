@@ -13,7 +13,13 @@ export default function ResourcesPage() {
         )}
         path="/resources"
       />
-      <Page title={t("Resources")} path="/resources">
+      <Page
+        title={t("Resources")}
+        path="/resources"
+        answer={t(
+          "An NFT passport is a digital collectible with one owner. It costs its price plus a network fee, and it stays safe as long as nobody else knows the recovery phrase of your wallet and you check what you sign."
+        )}
+      >
         <p>
           {t(
             "New to NFTs, or curious about what a digital passport is? These guides explain the basics in plain words, so you know what you get, what you pay and what to watch out for before you decide anything."

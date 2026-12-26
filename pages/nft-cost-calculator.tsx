@@ -13,7 +13,13 @@ export default function CostCalculatorPage() {
         )}
         path="/nft-cost-calculator"
       />
-      <Page title={t("NFT cost calculator")} path="/nft-cost-calculator">
+      <Page
+        title={t("NFT cost calculator")}
+        path="/nft-cost-calculator"
+        answer={t(
+          "An NFT costs its price plus the network fee. To get your ether back, divide that total by the part of the sale price you keep after the fees. With 7.5% in fees, you must sell for about 8.1% more than your total cost."
+        )}
+      >
         <p>
           {t(
             "See what an NFT on Ethereum costs you in total, and for how much you have to sell it to get your ether back. The numbers below are only an example, so replace them with your own. Nothing you type is sent or saved."

@@ -49,7 +49,8 @@ const TurkishPrivacy = () => {
         <p>
           Haberlerimize kaydolursanız e-posta adresiniz ve sizi buraya getiren
           kampanya, yalnızca bu haberleri göndermek için e-posta hizmetimize
-          iletilir. İstediğiniz zaman{" "}
+          iletilir. Neyi kabul ettiğinizi gösterebilmemiz için onayladığınız
+          metin, bulunduğunuz sayfa ve dili de iletilir. İstediğiniz zaman{" "}
           <a
             href={newsletterUnsubscribeUrl}
             target="_blank"

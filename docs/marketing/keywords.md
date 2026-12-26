@@ -19,11 +19,11 @@ available. Fill in the last column from Google Search Console after a month
 | 8 | digital passport nft | learn | /resources/what-is-an-nft-passport | |
 | 9 | is an nft passport a real passport | learn | /resources/what-is-an-nft-passport | |
 | 10 | what do you own when you buy an nft | learn | /resources/what-is-an-nft-passport | |
-| 11 | what is erc-721 | learn | /resources/what-is-an-nft-passport | |
+| 11 | what is erc-721 | learn | /glossary/erc-721 | |
 | 12 | how much does an nft cost | learn | /resources/what-does-an-nft-cost | |
-| 13 | nft gas fee explained | learn | /resources/what-does-an-nft-cost | |
-| 14 | who gets the gas fee | learn | /resources/what-does-an-nft-cost | |
-| 15 | nft royalty meaning | learn | /resources/what-does-an-nft-cost | |
+| 13 | nft gas fee explained | learn | /glossary/gas-fee | |
+| 14 | who gets the gas fee | learn | /glossary/gas-fee | |
+| 15 | nft royalty meaning | learn | /glossary/royalty | |
 | 16 | nft cost calculator | do | /nft-cost-calculator | |
 | 17 | nft gas fee calculator | do | /nft-cost-calculator | |
 | 18 | nft break even calculator | do | /nft-cost-calculator | |
@@ -52,7 +52,7 @@ available. Fill in the last column from Google Search Console after a month
 | 41 | nft pasaport nedir | learn | /tr/resources/what-is-an-nft-passport | |
 | 42 | dijital pasaport nft | learn | /tr/resources/what-is-an-nft-passport | |
 | 43 | nft ne kadar | learn | /tr/resources/what-does-an-nft-cost | |
-| 44 | nft gas ücreti nedir | learn | /tr/resources/what-does-an-nft-cost | |
+| 44 | nft gas ücreti nedir | learn | /tr/glossary/gas-fee | |
 | 45 | nft gas ücreti hesaplama | do | /tr/nft-cost-calculator | |
 | 46 | nft cüzdanı güvenliği | do | /tr/resources/keep-your-wallet-safe | |
 | 47 | nft nasıl hediye edilir | do | /tr/how-to/give-an-nft-as-a-gift | |

@@ -29,6 +29,29 @@ in `lib/tr/texts.ts`, guides in `lib/tr`, and longer pages in `pages/tr`. The
 type check and the tests fail when a translation is missing. After adding a page,
 also add it to `public/sitemap.xml` and `lib/pictures.ts`.
 
+Guides, how-to pages and glossary pages all have the shape in `lib/resources.ts`.
+A new one only needs its text in both languages and its lines in the sitemap. The
+`answer` is shown first on the page, so it has to make sense when quoted alone.
+
+## Email tool
+
+All contacts and what they agreed to are kept in one email tool, and not on this
+site. The sign-up form stays hidden until the tool is connected.
+
+1. Open an account with an email tool that accepts a normal HTML form, and turn on
+   its confirmation email.
+2. In the tool, make a text field for each of these: `consent`, `consent_text`,
+   `consent_page`, `language`, `utm_source`, `utm_medium` and `utm_campaign`. Most
+   tools drop what they have no field for.
+3. Fill in `NEXT_PUBLIC_NEWSLETTER_FORM_URL` and
+   `NEXT_PUBLIC_NEWSLETTER_UNSUBSCRIBE_URL`, and
+   `NEXT_PUBLIC_NEWSLETTER_EMAIL_FIELD` when the tool does not call it `email`.
+4. Build the site, sign up with your own address, and check that every field
+   arrived.
+
+Add people from elsewhere only when they agreed to the news, and note in
+`consent_text` what they agreed to.
+
 ## Tell search engines about changes
 
 `npm run indexnow` sends the addresses of new, changed and removed pages to

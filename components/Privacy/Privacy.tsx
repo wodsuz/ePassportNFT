@@ -49,7 +49,8 @@ const Privacy = () => {
         <p>
           If you sign up for our news, your email address and the campaign that
           brought you here are sent to our email service, only to send you that
-          news. You can{" "}
+          news. The text you agreed to, the page you were on and its language
+          are sent too, so that we can show what you agreed to. You can{" "}
           <a
             href={newsletterUnsubscribeUrl}
             target="_blank"

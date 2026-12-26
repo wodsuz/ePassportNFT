@@ -9,14 +9,18 @@ import {
   languages,
   localPath,
 } from "../../lib/language";
+import { completeGuidePath } from "../../lib/site";
 import { useText } from "../../lib/useText";
 
 const pages = [
   { name: "Contact", path: "/contact" },
   { name: "Help", path: "/help" },
+  { name: "Complete guide", path: completeGuidePath },
   { name: "Resources", path: "/resources" },
   { name: "How to", path: "/how-to" },
+  { name: "Glossary", path: "/glossary" },
   { name: "NFT cost calculator", path: "/nft-cost-calculator" },
+  { name: "NFT checklist", path: "/nft-checklist" },
   { name: "Press kit", path: "/press" },
   { name: "Terms", path: "/terms" },
   { name: "Privacy", path: "/privacy" },
