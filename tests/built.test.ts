@@ -171,6 +171,19 @@ test("every page has its own sharing image", { skip }, () => {
   });
 });
 
+test("the home page counts the real guides and shows no other number", { skip }, () => {
+  const { resources, "how-to": howTo, glossary } = guides.en;
+  for (const page of ["index.html", "tr.html"]) {
+    const html = readFileSync(new URL(page, out), "utf8");
+    const section = html.match(/<section[^>]* id="numbers">.*?<\/section>/s)![0];
+    assert.deepEqual(
+      Array.from(section.matchAll(/<strong>(.*?)<\/strong>/g), (match) => Number(match[1])),
+      [resources.length + howTo.length, glossary.length],
+      page
+    );
+  }
+});
+
 test("the feeds list every guide and are linked from the pages", { skip }, () => {
   for (const language of languages) {
     const text = readFileSync(new URL(`.${feedPath(language)}`, out), "utf8");

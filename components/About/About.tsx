@@ -42,6 +42,11 @@ const About = () => {
               {t("Read the complete guide to NFT passports")}
             </Link>
           </p>
+          <p className={styles.subTextLight}>
+            <Link href={link("/pricing")}>
+              {t("See what is free and what has no price yet")}
+            </Link>
+          </p>
           <div className={styles.buttonContainer}>
             <DefaultButton
               text={t("JOIN OUR DISCORD")}

@@ -17,7 +17,7 @@ here, and change here first.
 | Where the files are | IPFS | Help page |
 | What it is not | An ePassport is a collectible. It is not a travel document and does not prove who you are. | Press kit |
 | Stage | Minting is not open yet. There is no date. | Help page |
-| Price | There is no price yet. Prices will be in ether (ETH), and the network fee comes on top. | Help page |
+| Price | There is no price yet. Prices will be in ether (ETH), and the network fee comes on top. | Prices page |
 | Stamps | A planned later stage. Not open yet, no date. | Roadmap |
 | Free tool | NFT cost calculator, no account needed | /nft-cost-calculator |
 | Languages | English and Turkish | Site |
@@ -64,7 +64,7 @@ Do not fill in the bold ones with a guess. Leave the field empty on a profile.
 | --- | --- | --- |
 | Home, help, press and llms.txt | In the code | Yes, checked on 27 December 2026 |
 | Data for search engines (`lib/structuredData.ts`) | In the code | Yes |
-| **Showcase on the home page** | In the code | **No.** It shows prices from 1.0 to 4.5 ETH, while there is no price yet. |
+| **Showcase on the home page** | In the code | **No.** It shows prices from 1.0 to 4.5 ETH, while there is no price yet. The page /pricing says that these amounts are not an offer. |
 | **FAQ on the English home page** | In the code | **No.** It names another project ("Weirdos Club"), a royalty of 5% and has filler text. |
 | **Home page title "Collect,Travel,Earn!"** | In the code | **Careful.** "Earn" sounds like a promise. Nothing can be earned today. |
 | X: name, bio, link | You | Not checked |

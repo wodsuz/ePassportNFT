@@ -1,11 +1,49 @@
+import {
+  discordCountUrl,
+  numbersPath,
+  readDiscordCount,
+} from "../lib/numbers.ts";
+import { printTarget } from "../lib/print.ts";
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   INDEXNOW_KEY?: string;
 }
 
 const MAX_REPORT_LENGTH = 4000;
+const DISCORD_TIMEOUT = 5000;
+const NUMBERS_SECONDS = 3600;
 
-/** Runs before the static pages: only https, and a place for policy reports. */
+/** The number of members of our Discord. Without an answer there is none. */
+const numbers = async () => {
+  try {
+    const response = await fetch(discordCountUrl, {
+      signal: AbortSignal.timeout(DISCORD_TIMEOUT),
+      // Cloudflare keeps the answer, so Discord is not asked for every visitor.
+      cf: { cacheEverything: true, cacheTtl: NUMBERS_SECONDS },
+    } as RequestInit);
+    const members = response.ok
+      ? readDiscordCount(await response.json())
+      : null;
+    if (members !== null) {
+      return Response.json(
+        { members },
+        { headers: { "Cache-Control": `public, max-age=${NUMBERS_SECONDS}` } }
+      );
+    }
+  } catch (error) {
+    console.log("numbers", String(error));
+  }
+  return Response.json(
+    { members: null },
+    { headers: { "Cache-Control": "no-store" } }
+  );
+};
+
+/**
+ * Runs before the static pages: only https, a place for policy reports, the live
+ * numbers and the addresses in our printed QR codes.
+ */
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -33,6 +71,18 @@ const worker = {
     if (env.INDEXNOW_KEY && url.pathname === `/${env.INDEXNOW_KEY}.txt`) {
       return new Response(env.INDEXNOW_KEY, {
         headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
+    }
+
+    if (url.pathname === numbersPath) return numbers();
+
+    // Someone scanned a QR code. Only the name of the printed thing is noted.
+    const printed = printTarget(url.pathname);
+    if (printed) {
+      console.log("print-visit", printed.name);
+      return new Response(null, {
+        status: 302,
+        headers: { Location: printed.location, "Cache-Control": "no-store" },
       });
     }
 

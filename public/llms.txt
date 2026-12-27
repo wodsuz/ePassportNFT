@@ -8,6 +8,7 @@ Minting is not open yet. It is a stage on the roadmap, after the launch of the c
 
 - [Home](https://epassport-nft.ongun-demirag.workers.dev/): the designs, the roadmap, the team and common questions
 - [Help](https://epassport-nft.ongun-demirag.workers.dev/help): minting, costs, wallets, selling and stamps
+- [Prices](https://epassport-nft.ongun-demirag.workers.dev/pricing): the guides, tools and Discord are free; the passports have no price yet
 - [Contact](https://epassport-nft.ongun-demirag.workers.dev/contact): how to reach the team
 - [NFT cost calculator](https://epassport-nft.ongun-demirag.workers.dev/nft-cost-calculator): free tool for the total cost and the break-even sale price, no account needed
 - [NFT checklist](https://epassport-nft.ongun-demirag.workers.dev/nft-checklist): free checklist and cost log to print or download, no account needed

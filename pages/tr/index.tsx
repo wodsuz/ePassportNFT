@@ -1,1 +1,1 @@
-export { default } from "../index";
+export { default, getStaticProps } from "../index";

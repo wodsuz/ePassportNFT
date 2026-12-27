@@ -15,6 +15,7 @@ import { useText } from "../../lib/useText";
 const pages = [
   { name: "Contact", path: "/contact" },
   { name: "Help", path: "/help" },
+  { name: "Prices", path: "/pricing" },
   { name: "Complete guide", path: completeGuidePath },
   { name: "Resources", path: "/resources" },
   { name: "How to", path: "/how-to" },

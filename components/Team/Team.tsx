@@ -2,6 +2,7 @@ import React from "react";
 import styles from "./Team.module.scss";
 
 import { Confetti } from "../Confetti";
+import { founderUrl } from "../../lib/site";
 import type { Text } from "../../lib/tr/texts";
 import { useText } from "../../lib/useText";
 
@@ -9,10 +10,12 @@ const MemberComponent = ({
   img,
   name = " ",
   position,
+  website,
 }: {
   img: string;
   name: string;
   position: Text;
+  website?: string;
 }) => {
   const { t } = useText();
   return (
@@ -29,6 +32,16 @@ const MemberComponent = ({
       </div>
       <h3 className={styles.Name}>{name}</h3>
       <p className={styles.Position}>{t(position)}</p>
+      {website && (
+        <a
+          className={styles.Website}
+          href={website}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("Website of {name}", { name })}
+        </a>
+      )}
     </div>
   );
 };
@@ -44,6 +57,7 @@ const Team = () => {
           img="/assets/Nfts/bighead-5.svg"
           name="Ongun"
           position="Founder | Web3 Developer"
+          website={founderUrl}
         />
         <MemberComponent
           img="/assets/Nfts/bighead-7.svg"

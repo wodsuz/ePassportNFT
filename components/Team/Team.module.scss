@@ -122,3 +122,14 @@
   font-weight: 400;
   margin: 1rem;
 }
+
+.Website {
+  display: block;
+  margin: 1rem;
+  color: #202020;
+  [data-theme="dark"] & {
+    color: #fff;
+  }
+  text-align: center;
+  text-decoration: underline;
+}

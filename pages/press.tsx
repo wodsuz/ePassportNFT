@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Header, Page, PressPictures } from "../components";
 import { contactEmail } from "../lib/company";
-import { discordUrl, siteUrl, twitterUrl } from "../lib/site";
+import { discordUrl, founderUrl, siteUrl, twitterUrl } from "../lib/site";
 
 /** The Turkish version is in pages/tr/press.tsx. Change both together. */
 export default function PressPage() {
@@ -34,6 +34,12 @@ export default function PressPage() {
             Team: Ongun (founder and Web3 developer), Erdal and Özgenç
             (co-founders), Sinem (manager), Özge (social media manager) and
             Meltem (designer)
+          </li>
+          <li>
+            Website of the founder:{" "}
+            <a href={founderUrl} target="_blank" rel="noopener noreferrer">
+              ongundemirag.com
+            </a>
           </li>
         </ul>
         <h2>Name and logo</h2>

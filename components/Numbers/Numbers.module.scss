@@ -1,0 +1,39 @@
+.section {
+  width: 100%;
+  padding: 2rem 1rem;
+  background-color: #fff;
+  color: #202020;
+  [data-theme="dark"] & {
+    background-color: #202020;
+    color: #fff;
+  }
+}
+
+.title {
+  font-size: 3em;
+  text-align: center;
+  @media (max-width: 40em) {
+    font-size: 2em;
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  list-style: none;
+
+  li {
+    flex: 0 1 12rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  strong {
+    display: block;
+    font-size: 3em;
+    line-height: 1.15;
+  }
+}

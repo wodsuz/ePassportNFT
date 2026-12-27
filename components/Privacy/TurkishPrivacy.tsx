@@ -5,6 +5,7 @@ import { needsChoice } from "../AdConsent";
 import { Page } from "../Page";
 import { googleAdsId } from "../../lib/ads";
 import { plausibleDomain } from "../../lib/analytics";
+import { chatEnabled } from "../../lib/chat";
 import { askAgain } from "../../lib/consent";
 import { winner } from "../../lib/experiment";
 import {
@@ -61,6 +62,15 @@ const TurkishPrivacy = () => {
           .
         </p>
       )}
+      {chatEnabled && (
+        <p>
+          Canlı sohbet, client.crisp.chat adresinden yüklenen bir Crisp
+          hizmetidir. Siz sohbeti açmadan hiçbir parçası yüklenmez. Açtıktan
+          sonra Crisp, konuşmanıza daha sonra devam edebilmeniz için bir çerez
+          kaydeder; mesajlarınızı, IP adresinizi ve bulunduğunuz sayfayı alır.
+          Cüzdanınızın kurtarma ifadesini sohbete asla yazmayın.
+        </p>
+      )}
       <p>
         Açık ve koyu tema arasında geçiş yaparsanız, sitenin hatırlayabilmesi
         için seçiminiz kendi tarayıcınıza kaydedilir. Rehberlerde çıkabilen
@@ -73,6 +83,11 @@ const TurkishPrivacy = () => {
         Ana düğmelerden birini kullanmış olmanız da öyle. Bunlar bize hangi
         kampanyanın kayıt getirdiğini gösterir; adınızı veya adresinizi içermez.
         Yalnızca izin verirseniz kendi tarayıcınıza kaydedilir.
+      </p>
+      <p>
+        Bir kartımızdaki, broşürümüzdeki veya çıkartmamızdaki kodu okutursanız o
+        türden bir kodun kullanıldığını not ederiz; adınızı veya adresinizi not
+        etmeyiz.
       </p>
       {needsChoice && (
         <p>

@@ -52,6 +52,28 @@ site. The sign-up form stays hidden until the tool is connected.
 Add people from elsewhere only when they agreed to the news, and note in
 `consent_text` what they agreed to.
 
+## Live chat
+
+The chat uses Crisp. Nothing of Crisp is loaded until a visitor presses "Chat with
+us", and the button stays hidden until the setting is filled in.
+
+1. Open an account at Crisp and add this website.
+2. Copy the Website ID from the settings of that website to
+   `NEXT_PUBLIC_CRISP_WEBSITE_ID`, and build the site.
+3. Set the hours when someone answers, so that nobody waits for a reply at night.
+
+## Live numbers
+
+The home page shows how many members our Discord has. The Worker asks Discord at
+`/numbers`, at most about once an hour. The number stays hidden when Discord gives no
+answer, for example because the invitation in `lib/site.ts` has expired, and also
+with `npm run dev`, which runs without the Worker.
+
+## Printed QR codes
+
+`npm run print` draws the card, the flyer and the sticker. How to use them and count
+the visits is in `docs/marketing/print.md`.
+
 ## Tell search engines about changes
 
 `npm run indexnow` sends the addresses of new, changed and removed pages to

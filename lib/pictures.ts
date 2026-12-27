@@ -6,6 +6,7 @@ import { turkish, type Text } from "./tr/texts.ts";
 const titles: Record<string, Text> = {
   "/": "Get your virtual NFT passport.",
   "/help": "Help",
+  "/pricing": "Prices",
   "/contact": "Contact",
   "/resources": "Resources",
   "/how-to": "How to",

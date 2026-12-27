@@ -81,6 +81,7 @@ export const turkish = {
   Manager: "Yönetici",
   "social media manager": "Sosyal medya yöneticisi",
   Designer: "Tasarımcı",
+  "Website of {name}": "Web sitesi: {name}",
 
   // Contact
   "Contact Us": "Bize ulaşın",
@@ -180,6 +181,62 @@ export const turkish = {
     "Hangi aşamada olduğumuzu Discord'da bize sorun, ekiple ve diğer üyelerle konuşun.",
   "No thanks": "Hayır, teşekkürler",
   Offer: "Öneri",
+
+  // Numbers
+  "ePassport in numbers": "Rakamlarla ePassport",
+  "members on our Discord": "Discord üyesi",
+  "free guides and how-to pages": "ücretsiz rehber ve nasıl yapılır sayfası",
+  "NFT words explained in the glossary": "sözlükte açıklanan NFT kelimesi",
+
+  // Live chat
+  "Chat with us": "Bizimle sohbet edin",
+  "Opening the chat…": "Sohbet açılıyor…",
+  "The chat did not open.": "Sohbet açılamadı.",
+  "Other ways to reach us": "Bize ulaşmanın diğer yolları",
+
+  // Prices
+  Prices: "Fiyatlar",
+  "Prices | ePassport NFT": "Fiyatlar | ePassport NFT",
+  "What ePassport costs: the guides, the tools and our Discord are free. The passports have no price yet, because minting is not open.":
+    "ePassport ne kadar? Rehberler, araçlar ve Discord sunucumuz ücretsizdir. Mint açılmadığı için pasaportların henüz bir fiyatı yok.",
+  "Everything you can use at ePassport today is free. The passports themselves have no price yet, because minting is not open. Prices will be in ether (ETH), and the Ethereum network fee comes on top.":
+    "ePassport'ta bugün kullanabileceğiniz her şey ücretsizdir. Mint açılmadığı için pasaportların henüz bir fiyatı yok. Fiyatlar ether (ETH) cinsinden olacak ve Ethereum ağ ücreti buna eklenecek.",
+  "See what is free and what has no price yet":
+    "Neyin ücretsiz olduğunu ve neyin henüz fiyatı olmadığını görün",
+  Free: "Ücretsiz",
+  "No price yet": "Henüz fiyat yok",
+  "Guides and tools": "Rehberler ve araçlar",
+  "For everyone who wants to understand NFTs before paying for one.":
+    "Bir NFT'ye para ödemeden önce konuyu anlamak isteyen herkes için.",
+  "The complete guide, the how-to pages and the glossary":
+    "Eksiksiz rehber, nasıl yapılır sayfaları ve sözlük",
+  "The NFT cost calculator": "NFT maliyet hesaplayıcı",
+  "The checklist and the cost log to print or download":
+    "Yazdırılabilen veya indirilebilen kontrol listesi ve maliyet kaydı",
+  "No account or email address needed": "Hesap veya e-posta adresi gerekmez",
+  "Our Discord": "Discord sunucumuz",
+  "For people who want to follow the roadmap or ask a question.":
+    "Yol haritasını takip etmek veya soru sormak isteyenler için.",
+  "Answers from the team and other members":
+    "Ekipten ve diğer üyelerden yanıtlar",
+  "The stage we are at on the roadmap": "Yol haritasında bulunduğumuz aşama",
+  "You need your own Discord account": "Kendi Discord hesabınız gerekir",
+  "An ePassport": "Bir ePassport",
+  "For collectors who want a digital passport with one owner. Minting is not open yet, so you cannot buy one today.":
+    "Tek sahibi olan bir dijital pasaport isteyen koleksiyoncular için. Mint henüz açılmadığı için bugün satın alamazsınız.",
+  "One ERC-721 token on Ethereum": "Ethereum üzerinde bir ERC-721 token'ı",
+  "Its files, hosted on IPFS": "IPFS üzerinde barındırılan dosyaları",
+  "Yours to keep, give away or sell":
+    "Saklamak, hediye etmek veya satmak size kalmış",
+  "Not included: the network fee, which comes on top":
+    "Dahil değil: ayrıca eklenen ağ ücreti",
+  "Answers to the first questions": "İlk soruların yanıtları",
+  "The amounts on the home page": "Ana sayfadaki tutarlar",
+  "The amounts next to the designs in our showcase are not an offer. Nothing is for sale yet, so do not pay anyone who offers you an ePassport today.":
+    "Vitrinimizdeki tasarımların yanında yazan tutarlar bir satış teklifi değildir. Henüz hiçbir şey satışta değil; bu yüzden bugün size ePassport satmak isteyen kimseye ödeme yapmayın.",
+  "What you will pay on top": "Fiyata ne eklenecek?",
+  "The network fee goes to the Ethereum network and changes all the time. Your wallet shows the full amount before you confirm, and that is the amount you pay.":
+    "Ağ ücreti Ethereum ağına gider ve sürekli değişir. Cüzdanınız siz onaylamadan önce toplam tutarı gösterir; ödeyeceğiniz tutar budur.",
 
   // Glossary
   Glossary: "Sözlük",

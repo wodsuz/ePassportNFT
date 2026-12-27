@@ -9,6 +9,7 @@ import { Newsletter } from "../Newsletter";
 import { PageLinks } from "../PageLinks";
 import { Share } from "../Share";
 import { SocialLinks } from "../SocialLinks";
+import { founderUrl } from "../../lib/site";
 import { useText } from "../../lib/useText";
 
 const sections = [
@@ -56,7 +57,7 @@ const Footer = () => {
         </span>
         <span className={styles.author}>
           <Link
-            href="https://www.ongundemirag.com/"
+            href={founderUrl}
             target="_blank"
             rel="noopener noreferrer"
           >

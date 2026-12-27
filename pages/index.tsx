@@ -8,15 +8,27 @@ import {
   Team,
   Faq,
   Contact,
+  Numbers,
   ProductVideo,
   ScrollToTop,
   Stories,
   StructuredData,
 } from "../components";
+import { guides } from "../lib/guides";
 import { homeData } from "../lib/structuredData";
 import { useText } from "../lib/useText";
 
-export default function Homepage() {
+type Counts = { guideCount: number; wordCount: number };
+
+/** Counted while the site is built, so visitors do not download every guide. */
+export const getStaticProps = (): { props: Counts } => ({
+  props: {
+    guideCount: guides.en.resources.length + guides.en["how-to"].length,
+    wordCount: guides.en.glossary.length,
+  },
+});
+
+export default function Homepage({ guideCount, wordCount }: Counts) {
   const { t } = useText();
   const pageDescription = t(
     "ePassport is a collection of digital passports as NFTs on Ethereum. See the designs, the roadmap, the team and answers to common questions."
@@ -36,6 +48,7 @@ export default function Homepage() {
         <ProductVideo />
         <Roadmap />
         <Showcase />
+        <Numbers guides={guideCount} words={wordCount} />
         <Stories />
         <Team />
         <Faq />

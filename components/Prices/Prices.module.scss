@@ -1,0 +1,31 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.plan {
+  flex: 1 1 13rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid #202020;
+  [data-theme="dark"] & {
+    border: 1px solid #fff;
+  }
+  border-radius: 10px;
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.price {
+  font-size: 1.75em;
+  font-weight: 600;
+}
+
+.link {
+  margin-top: auto;
+}

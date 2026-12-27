@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import type { AppProps } from "next/app";
 
 import { AdConsent } from "../components/AdConsent";
+import { Chat } from "../components/Chat";
 import { Offer } from "../components/Offer";
 import { saveCampaign } from "../lib/campaign";
 import { forgetSaved, readChoice } from "../lib/consent";
@@ -25,6 +26,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     <ThemeProvider>
       <main className={outfit.className}>
         <Component {...pageProps} />
+        <Chat />
         <AdConsent />
         <Offer />
       </main>

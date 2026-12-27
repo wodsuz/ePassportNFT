@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Header, Page, PressPictures } from "../../components";
 import { contactEmail } from "../../lib/company";
-import { discordUrl, siteUrl, twitterUrl } from "../../lib/site";
+import { discordUrl, founderUrl, siteUrl, twitterUrl } from "../../lib/site";
 
 /** Turkish version of pages/press.tsx. */
 export default function TurkishPressPage() {
@@ -35,6 +35,12 @@ export default function TurkishPressPage() {
             Ekip: Ongun (kurucu ve Web3 geliştirici), Erdal ve Özgenç (kurucu
             ortaklar), Sinem (yönetici), Özge (sosyal medya yöneticisi) ve
             Meltem (tasarımcı)
+          </li>
+          <li>
+            Kurucunun web sitesi:{" "}
+            <a href={founderUrl} target="_blank" rel="noopener noreferrer">
+              ongundemirag.com
+            </a>
           </li>
         </ul>
         <h2>Ad ve logo</h2>

@@ -5,6 +5,7 @@ import { needsChoice } from "../AdConsent";
 import { Page } from "../Page";
 import { googleAdsId } from "../../lib/ads";
 import { plausibleDomain } from "../../lib/analytics";
+import { chatEnabled } from "../../lib/chat";
 import { askAgain } from "../../lib/consent";
 import { winner } from "../../lib/experiment";
 import {
@@ -61,6 +62,15 @@ const Privacy = () => {
           at any time.
         </p>
       )}
+      {chatEnabled && (
+        <p>
+          The live chat is a service of Crisp, loaded from client.crisp.chat.
+          Nothing of it is loaded before you open the chat. After that, Crisp
+          sets a cookie so that your conversation can go on later, and receives
+          your messages, your IP address and the page you are on. Never write
+          the recovery phrase of your wallet in the chat.
+        </p>
+      )}
       <p>
         If you switch between the light and dark theme, your choice is saved in
         your own browser so the site can remember it. The same goes for the
@@ -73,6 +83,10 @@ const Privacy = () => {
         that you used one of the main buttons. They tell us which campaign led
         to a sign-up and do not contain your name or address. They are only
         saved in your own browser if you allow it.
+      </p>
+      <p>
+        If you scan the code on a card, a flyer or a sticker of ours, we note
+        that a code of that kind was used, without your name or address.
       </p>
       {needsChoice && (
         <p>
